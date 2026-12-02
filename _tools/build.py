@@ -9,6 +9,8 @@ E = html.escape
 NAV = [("about.html", "Who We Are"), ("services.html", "Services"), ("work.html", "Work"), ("contact.html", "Contact")]
 
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "#org", "name": "SmokyDuck Studio", "alternateName": "SmokyDuck Studio – Indic & Global Multimedia Localization", "slogan": "Indic & Global Multimedia Localization",
+       "legalName": "Golden Throat Voice Studios", "taxID": "09BJYPP3395P1ZR", "founder": {"@type": "Person", "name": "Gagan Pathak"},
+       "address": {"@type": "PostalAddress", "streetAddress": "402, Pushpanjali Seasons Monsoon Tower, Amar Vihar Police Chowki, Dayal Bagh", "addressLocality": "Agra", "addressRegion": "Uttar Pradesh", "postalCode": "282005", "addressCountry": "IN"},
        "url": BASE, "email": "hello@smokyduckstudio.com", "logo": BASE + "assets/img/logo-512.png",
        "description": "Hindi dubbing studio and Indian language localisation company: human voice-over, dubbing, translation, subtitling, accessibility (SDH and audio description) and e-learning localisation in all Indian languages, plus separate AI services.",
        "areaServed": ["IN", "GB", "US", "AE"], "knowsLanguage": ["hi","bn","mr","te","ta","gu","ur","kn","ml","or","pa","as","en"]}
@@ -33,7 +35,7 @@ def head(title, desc, path, extra=None, robots="index,follow"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/site.css?v=11">
 {ldh}
 </head>
 <body>
@@ -55,14 +57,14 @@ FOOT = """</main>
 <div class="rv"><h2>Ready to<br>go global?</h2>
 <a class="mail u" data-email href="mailto:hello@smokyduckstudio.com">hello@smokyduckstudio.com</a>
 <a class="wa u" href="https://wa.me/918866666447" target="_blank" rel="noopener">WhatsApp +91 88666 66447 →</a></div>
-<div class="foot"><nav><a class="u" data-social="instagram" href="https://www.instagram.com/smokyduckstudio/" target="_blank" rel="noopener">Instagram</a><a class="u" data-social="linkedin" href="https://www.linkedin.com/in/smokyduck-studio-887451443/" target="_blank" rel="noopener">LinkedIn</a><a class="u" data-social="youtube" href="https://www.youtube.com/@smokyDuckStudio" target="_blank" rel="noopener">YouTube</a><a class="u" href="legal.html">Privacy &amp; Terms</a></nav>
-<span class="c">© <span data-year>2026</span> SmokyDuck Studio – Indic &amp; Global Multimedia Localization</span></div>
+<div class="foot"><nav><a class="u" data-social="instagram" href="https://www.instagram.com/smokyduckstudio/" target="_blank" rel="noopener">Instagram</a><a class="u" data-social="linkedin" href="https://www.linkedin.com/in/smokyduck-studio-887451443/" target="_blank" rel="noopener">LinkedIn</a><a class="u" data-social="youtube" href="https://www.youtube.com/@smokyDuckStudio" target="_blank" rel="noopener">YouTube</a><a class="u" href="careers.html">Careers</a><a class="u" href="legal.html">Privacy &amp; Terms</a></nav>
+<span class="c">© <span data-year>2026</span> SmokyDuck Studio, an imprint of Golden Throat Voice Studios · GSTIN 09BJYPP3395P1ZR</span></div>
 </div></footer>
 <div class="consent" id="consent" role="dialog" aria-label="Cookies"><p style="margin:0">May we use Google Analytics to see which pages are useful? It sets cookies only if you allow it.</p>
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
-<script src="assets/js/config.js?v=8"></script>
-<script src="assets/js/site.js?v=8" defer></script>
-<script src="assets/js/data.js?v=8" defer></script>
+<script src="assets/js/config.js?v=11"></script>
+<script src="assets/js/site.js?v=11" defer></script><script src="assets/js/chat.js?v=11" defer></script>
+<script src="assets/js/data.js?v=11" defer></script>
 </body>
 </html>
 """
@@ -70,8 +72,9 @@ FOOT = """</main>
 def pagehead(label, h1, lede):
     return f'<header class="head"><div class="wrap rv"><p class="label">( {label} )</p><h1>{h1}</h1><p>{lede}</p></div></header>'
 
-CLIENTS = ["Truecaller", "Cleartrip", "Remitly", "Decathlon"]
-CREATORS = ["Dantic", "Yes Theory", "Marco", "Dr Insanity"]
+STATS = [("10M+", "views on videos we dubbed"), ("50+", "brands"), ("10+", "creators"), ("12+", "Indian languages")]
+LOGOS = [("truecaller.png", "Truecaller", 40), ("cleartrip.svg", "Cleartrip", 38), ("remitly.svg", "Remitly", 40), ("decathlon.png", "Decathlon", 32)]
+CREATORS = [("Dantic", "https://www.youtube.com/@danticyt"), ("Yes Theory", "https://www.youtube.com/@yestheory"), ("Dr Insanity", "https://www.youtube.com/@drinsanitycrime"), ("Rafsan TheChotoBhai", "https://www.youtube.com/@rafsanthechotobhai"), ("Michele Molteni", "https://youtu.be/-qV15cWfAtU"), ("Progetto Happiness", "https://youtu.be/lhWgQxbgywc")]
 
 LANGS = "Hindi · Bengali · Marathi · Telugu · Tamil · Gujarati · Urdu · Kannada · Malayalam · Odia · Punjabi · Assamese · and every other Indian language, plus English"
 
@@ -125,6 +128,16 @@ PAGES["index.html"] = lambda: head("SmokyDuck Studio – Indic & Global Multimed
 <h2 class="rv">Founded in Agra, SmokyDuck Studio brings languages and voices closer to audiences across India and around the world — with recording studios in Agra, Delhi and Mumbai.</h2>
 </div></section>
 
+<section class="sec clients-sec" style="border-top:1px solid var(--line)"><div class="wrap">
+<p class="label rv">( Our Clients )</p>
+<div class="stats rv">{"".join(f'<div><b>{n}</b><span>{t}</span></div>' for n,t in STATS)}</div>
+<p class="label rv">Trusted by</p>
+<div class="logos rv">{"".join(f'<img src="assets/img/clients/{f}" alt="{a}" loading="lazy" style="height:{h}px">' for f,a,h in LOGOS)}</div>
+<p class="label rv">YouTube creators</p>
+<p class="creators rv">{"".join(f'<a href="{u}" target="_blank" rel="noopener">{c}</a>' for c, u in CREATORS)}</p>
+</div>
+</section>
+
 <section class="sec light"><div class="wrap">
 <p class="label rv" style="color:#5f5f5a">( Human Studio )</p><h2 class="big rv">Our Services</h2>
 <div class="rows rv">{"".join(f'<a class="row" href="services.html#{t.lower().replace("-","").replace(" ","")}"><span class="n">0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div></a>' for i,(t,d,_) in enumerate(SERVICES))}</div>
@@ -135,15 +148,6 @@ PAGES["index.html"] = lambda: head("SmokyDuck Studio – Indic & Global Multimed
 <p class="langs rv">{LANGS}</p>
 </div></section>
 
-<section class="sec" style="border-top:1px solid var(--line)"><div class="wrap statement">
-<p class="label rv">( Clients )</p>
-<div class="clients rv">
-<p class="label">Brands</p>
-<p class="names">{" · ".join(f"<span>{c}</span>" for c in CLIENTS)}</p>
-<p class="label">YouTube creators</p>
-<p class="names">{" · ".join(f"<span>{c}</span>" for c in CREATORS)}</p>
-</div>
-</div></section>
 
 <section class="sec marq" style="border-top:1px solid var(--line)"><div class="bg" aria-hidden="true"><span>AI Studio • AI Studio • AI Studio • AI Studio •&nbsp;</span></div>
 <div class="wrap two">
@@ -234,14 +238,45 @@ PAGES["contact.html"] = lambda: head("Contact | SmokyDuck Studio – Indic & Glo
 </form></div></section>
 """ + FOOT
 
+
+ROLES = ["Voice artist (voice-over)", "Dubbing artist", "Translator / linguist", "Subtitler", "Sound engineer / mixer", "Something else"]
+PAGES["careers.html"] = lambda: head("Careers: Voice Artists & Linguists | SmokyDuck Studio – Indic & Global Multimedia Localization",
+    "Join SmokyDuck Studio's roster: voice artists, dubbing artists, translators, subtitlers and sound engineers in every Indian language.", "careers.html") + nav("") + \
+    pagehead("Careers", "Join the <em>flock.</em>", "We're always looking for great voices and native linguists in every Indian language.") + f"""
+<section class="sec light"><div class="wrap contact">
+<div class="ways rv"><p class="label">( Who we work with )</p>
+<ul class="roles">{"".join(f"<li>{r}</li>" for r in ["Voice artists", "Dubbing artists", "Translators and linguists", "Subtitlers", "Sound engineers"])}</ul>
+<p class="muted" style="font-size:17px;font-weight:300;max-width:380px">Freelance, project by project, in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi, Assamese and every other Indian language. Share a link to your demo or samples, and we'll get in touch when a project fits your voice or languages.</p>
+<p class="muted" style="font-size:15px;max-width:380px">We never publish, share or clone your voice without your written consent.</p></div>
+<form class="form rv" data-sd-form data-mailto="hello@smokyduckstudio.com" novalidate>
+<input type="hidden" name="formType" value="Career application"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
+<div class="f2"><div><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="name" required></div>
+<div><label for="k-email">Email *</label><input id="k-email" name="email" type="email" autocomplete="email" required></div></div>
+<div class="f2"><div><label for="k-phone">Phone / WhatsApp</label><input id="k-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div><label for="k-city">City</label><input id="k-city" name="city" autocomplete="address-level2"></div></div>
+<div class="f2"><div><label for="k-role">I'm applying as *</label><select id="k-role" name="role" required>{"".join(f"<option>{r}</option>" for r in ROLES)}</select></div>
+<div><label for="k-exp">Years of experience</label><input id="k-exp" name="experience" inputmode="numeric" placeholder="e.g. 3"></div></div>
+<div><label for="k-lang">Languages *</label><input id="k-lang" name="languages" required placeholder="e.g. Hindi (native), English, Bhojpuri"></div>
+<div><label for="k-demo">Link to your demo or samples *</label><input id="k-demo" name="demoLink" type="url" required placeholder="Google Drive, SoundCloud, YouTube or website link"></div>
+<div><label for="k-msg">Anything else?</label><textarea id="k-msg" name="message" placeholder="Voice range and style, home studio setup, software, past projects…"></textarea></div>
+<label class="check"><input type="checkbox" name="consent" value="yes" required><span>I agree SmokyDuck Studio may keep these details to consider me for projects (<a href="legal.html">privacy</a>).</span></label>
+<div class="status" role="status" aria-live="polite"></div>
+<div><button class="btn" type="submit">Send application</button></div>
+</form></div></section>
+""" + FOOT
+
 PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio – Indic & Global Multimedia Localization", "How SmokyDuck Studio handles your data, and the terms for our services.", "legal.html") + nav("") + \
     pagehead("Legal", "Privacy &amp; <em>Terms.</em>", f"Last updated {TODAY}.") + """
 <section class="sec" style="padding-top:40px"><div class="wrap prose">
+<h2>Who we are</h2>
+<p>SmokyDuck Studio is an imprint of <strong>Golden Throat Voice Studios</strong>, a proprietorship of Gagan Pathak, registered under India's Goods and Services Tax.</p>
+<p><strong>GSTIN:</strong> 09BJYPP3395P1ZR<br><strong>Registered address:</strong> 402, Pushpanjali Seasons Monsoon Tower, Amar Vihar Police Chowki, Dayal Bagh, Agra, Uttar Pradesh 282005, India<br><strong>Email:</strong> hello@smokyduckstudio.com</p>
+<p>Quotes, contracts and invoices are issued by Golden Throat Voice Studios.</p>
 <h2>Privacy</h2>
-<p>SmokyDuck Studio runs smokyduckstudio.com. Questions about your data: hello@smokyduckstudio.com.</p>
-<p><strong>What we collect.</strong> What you send through the contact form or by email or WhatsApp (your name, email, company and project details), and the files you share for a project. If you allow it, Google Analytics records anonymous page visits.</p>
+<p>SmokyDuck Studio (Golden Throat Voice Studios) runs smokyduckstudio.com. Questions about your data: hello@smokyduckstudio.com.</p>
+<p><strong>What we collect.</strong> What you send through our contact or careers forms, the website chat, email or WhatsApp (your name, email, company and project details, or your application), and the files you share for a project. If you allow it, Google Analytics records anonymous page visits.</p>
 <p><strong>Why.</strong> To reply to you, quote, deliver and invoice work. We don't sell your data or add you to mailing lists.</p>
-<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets) and GitHub Pages (hosting) to run the business.</p>
+<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets), GitHub Pages (hosting), tawk.to (website chat) and FormSubmit (delivering careers applications by email) to run the business.</p>
 <p><strong>Voice artists.</strong> We never publish, share or clone an artist's voice without their written consent.</p>
 <p><strong>Your rights.</strong> You can ask us to show, correct or delete your data at any time, under India's DPDP Act 2023, the UK GDPR or the EU GDPR. We reply within 30 days.</p>
 <p><strong>Cookies.</strong> The site works without cookies. Analytics cookies are set only if you choose “Allow”.</p>

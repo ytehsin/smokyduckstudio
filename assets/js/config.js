@@ -10,6 +10,9 @@ window.SD_CONFIG = {
   // Example for India: "919812345678"   (no +, no spaces)
   whatsapp: "918866666447",
 
+  // tawk.to chat (property id / widget id). Leave empty to use the built-in sample assistant.
+  tawk: "6b102edc3b76c13cfae34061/1k8rje537",
+
   // Paste your Google Apps Script "Web app" URL here (see automation/SETUP.md).
   // Until it is set, forms open the visitor's email app with everything pre-filled.
   formEndpoint: "https://script.google.com/macros/s/AKfycbxIJkkegfcl6_HYZ5eCyGjXnQwarw1Th9mix9rZcXny0qE6uall4o1wSbalaFr7xXQd/exec",

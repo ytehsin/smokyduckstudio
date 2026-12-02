@@ -57,6 +57,17 @@
       data.page = location.pathname; data.submittedAt = new Date().toISOString();
       var st = f.querySelector(".status"), b = f.querySelector("[type=submit]");
       function say(t) { st.textContent = t; st.classList.add("show"); }
+      var mailto = f.getAttribute("data-mailto");
+      if (mailto) {
+        b.disabled = true;
+        data._subject = (data.formType || "Website form") + ": " + (data.name || "") + (data.role ? " (" + data.role + ")" : "");
+        data._template = "table"; data._captcha = "false";
+        fetch("https://formsubmit.co/ajax/" + mailto, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); say("Thank you! Your application is with us. We'll be in touch when a project fits."); })
+          .catch(function () { say("That didn't send. Please email your details and demo link to " + mailto + "."); })
+          .finally(function () { b.disabled = false; });
+        return;
+      }
       if (!C.formEndpoint) {
         var body = Object.keys(data).map(function (k) { return k + ": " + data[k]; }).join("\n");
         location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent((data.formType || "Enquiry") + " — " + (data.company || data.name || "")) + "&body=" + encodeURIComponent(body);
