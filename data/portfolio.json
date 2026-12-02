@@ -1,5 +1,5 @@
 {
-  "_readme": "Portfolio items. 'kind' is 'ab' (raw AI dub vs finished, audio files), 'video' (embed URL) or 'audio'. Set featured:true to show on the home page. Never list a client name without written permission — use a description like 'EdTech platform, India' instead. Guide: _guides/EDITING-THE-SITE.md",
+  "_readme": "Portfolio items. 'kind' is 'ab' (raw AI dub vs finished, audio files), 'video' (embed URL) or 'audio'. Set featured:true to show on the home page. Never list a client name without written permission — use a description like 'EdTech platform, India' instead. Guide: _guides/EDITING-THE-SITE.md 'caption' is the one-line description shown under each sample.",
   "items": [
     {
       "id": "ad-food-brand",
@@ -9,7 +9,8 @@
       "service": "Voice-over",
       "languages": "Hindi",
       "src": "assets/media/ad-food-brand.mp4",
-      "poster": "assets/media/ad-food-brand.jpg"
+      "poster": "assets/media/ad-food-brand.jpg",
+      "caption": "Hindi voice-over for a food brand's TV commercial."
     },
     {
       "id": "ad-coffee-brand",
@@ -19,7 +20,8 @@
       "service": "Voice-over",
       "languages": "Hindi",
       "src": "assets/media/ad-coffee-brand.mp4",
-      "poster": "assets/media/ad-coffee-brand.jpg"
+      "poster": "assets/media/ad-coffee-brand.jpg",
+      "caption": "Hindi voice-over for a coffee brand's TV commercial."
     },
     {
       "id": "ad-food-delivery",
@@ -29,7 +31,8 @@
       "service": "Voice-over",
       "languages": "Hindi",
       "src": "assets/media/brand-film.mp4",
-      "poster": "assets/media/brand-film.jpg"
+      "poster": "assets/media/brand-film.jpg",
+      "caption": "Hindi voice-over for a food-delivery app's TV commercial."
     },
     {
       "id": "dub-animation",
@@ -39,7 +42,8 @@
       "service": "Dubbing",
       "languages": "Hindi",
       "embed": "https://drive.google.com/file/d/11dyVA39ErhPNSrjjjBdA6TPGRX44MHOi/preview",
-      "thumb": "https://drive.google.com/thumbnail?id=11dyVA39ErhPNSrjjjBdA6TPGRX44MHOi&sz=w1280"
+      "thumb": "https://drive.google.com/thumbnail?id=11dyVA39ErhPNSrjjjBdA6TPGRX44MHOi&sz=w1280",
+      "caption": "Every character in an animated short, dubbed into Hindi and synced to picture."
     }
   ],
   "_privateNotInSite": [

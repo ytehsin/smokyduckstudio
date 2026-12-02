@@ -244,3 +244,18 @@ footer .wa{display:block;margin-top:12px;font-size:clamp(16px,1.6vw,20px);font-w
 .play.big{width:84px;height:84px}.play.big svg{width:26px;height:26px}
 .picker-meta{margin:20px 0 0;color:var(--grey);font-size:16px;letter-spacing:.04em}
 .picker-bar{height:2px;background:var(--line);margin-top:28px}.picker-bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .25s linear}
+
+/* clients (home) */
+.clients .label{margin-top:8px}
+.clients .names{font-size:clamp(28px,4vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.15;margin:0 0 clamp(40px,5vw,64px)}
+.clients .names:last-child{margin-bottom:0}
+
+/* free test (contact) */
+.offer{margin-top:56px;padding-top:32px;border-top:1px solid currentColor;max-width:420px}
+.offer h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin-bottom:12px}
+.offer p.muted{font-size:17px;font-weight:300;margin:0 0 24px}
+
+/* work captions */
+.meta .cap{margin:10px 0 0;font-size:16px;letter-spacing:0;text-transform:none;color:var(--grey);font-weight:300}
+.clients .names span{white-space:nowrap}
+.ways .offer a.btn{font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.2em;margin:0}

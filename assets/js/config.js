@@ -20,9 +20,9 @@ window.SD_CONFIG = {
 
   // Social profile URLs. Empty = link hidden.
   social: {
-    instagram: "",
-    linkedin: "",
-    youtube: "",
+    instagram: "https://www.instagram.com/smokyduckstudio/",
+    linkedin: "https://www.linkedin.com/in/smokyduck-studio-887451443/",
+    youtube: "https://www.youtube.com/@smokyDuckStudio",
     facebook: "",
     x: ""
   }

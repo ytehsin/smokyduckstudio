@@ -10,7 +10,7 @@ NAV = [("about.html", "Who We Are"), ("services.html", "Services"), ("work.html"
 
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "#org", "name": "SmokyDuck Studio", "alternateName": "SmokyDuck Studio – Indic & Global Multimedia Localization", "slogan": "Indic & Global Multimedia Localization",
        "url": BASE, "email": "hello@smokyduckstudio.com", "logo": BASE + "assets/img/logo-512.png",
-       "description": "Hindi dubbing studio and Indian language localisation company: human voice-over, dubbing, translation, subtitling and e-learning localisation in all Indian languages, plus separate AI services.",
+       "description": "Hindi dubbing studio and Indian language localisation company: human voice-over, dubbing, translation, subtitling, accessibility (SDH and audio description) and e-learning localisation in all Indian languages, plus separate AI services.",
        "areaServed": ["IN", "GB", "US", "AE"], "knowsLanguage": ["hi","bn","mr","te","ta","gu","ur","kn","ml","or","pa","as","en"]}
 
 def head(title, desc, path, extra=None, robots="index,follow"):
@@ -33,7 +33,7 @@ def head(title, desc, path, extra=None, robots="index,follow"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 {ldh}
 </head>
 <body>
@@ -55,20 +55,23 @@ FOOT = """</main>
 <div class="rv"><h2>Ready to<br>go global?</h2>
 <a class="mail u" data-email href="mailto:hello@smokyduckstudio.com">hello@smokyduckstudio.com</a>
 <a class="wa u" href="https://wa.me/918866666447" target="_blank" rel="noopener">WhatsApp +91 88666 66447 →</a></div>
-<div class="foot"><nav><a class="u" data-social="instagram" href="#">Instagram</a><a class="u" data-social="linkedin" href="#">LinkedIn</a><a class="u" data-social="youtube" href="#">YouTube</a><a class="u" href="legal.html">Privacy &amp; Terms</a></nav>
+<div class="foot"><nav><a class="u" data-social="instagram" href="https://www.instagram.com/smokyduckstudio/" target="_blank" rel="noopener">Instagram</a><a class="u" data-social="linkedin" href="https://www.linkedin.com/in/smokyduck-studio-887451443/" target="_blank" rel="noopener">LinkedIn</a><a class="u" data-social="youtube" href="https://www.youtube.com/@smokyDuckStudio" target="_blank" rel="noopener">YouTube</a><a class="u" href="legal.html">Privacy &amp; Terms</a></nav>
 <span class="c">© <span data-year>2026</span> SmokyDuck Studio – Indic &amp; Global Multimedia Localization</span></div>
 </div></footer>
 <div class="consent" id="consent" role="dialog" aria-label="Cookies"><p style="margin:0">May we use Google Analytics to see which pages are useful? It sets cookies only if you allow it.</p>
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
-<script src="assets/js/config.js?v=7"></script>
-<script src="assets/js/site.js?v=7" defer></script>
-<script src="assets/js/data.js?v=7" defer></script>
+<script src="assets/js/config.js?v=8"></script>
+<script src="assets/js/site.js?v=8" defer></script>
+<script src="assets/js/data.js?v=8" defer></script>
 </body>
 </html>
 """
 
 def pagehead(label, h1, lede):
     return f'<header class="head"><div class="wrap rv"><p class="label">( {label} )</p><h1>{h1}</h1><p>{lede}</p></div></header>'
+
+CLIENTS = ["Truecaller", "Cleartrip", "Remitly", "Decathlon"]
+CREATORS = ["Dantic", "Yes Theory", "Marco", "Dr Insanity"]
 
 LANGS = "Hindi · Bengali · Marathi · Telugu · Tamil · Gujarati · Urdu · Kannada · Malayalam · Odia · Punjabi · Assamese · and every other Indian language, plus English"
 
@@ -81,6 +84,8 @@ SERVICES = [
      ["Indian language localisation", "E-learning localisation", "Websites, apps and documents", "Marketing and transcreation"]),
     ("Subtitling", "Accurate, perfectly timed subtitles and clean transcripts in any Indian language, delivered with your project or on their own.",
      ["Subtitles in all Indian languages", "SRT and VTT files", "Transcription", "Burned-in captions for social"]),
+    ("Accessibility", "Make your content work for every viewer. Subtitles for the deaf and hard of hearing, and audio description for blind and low-vision audiences, in English and Indian languages.",
+     ["SDH subtitles with speaker IDs and sound cues", "Audio description tracks", "English and all Indian languages", "For OTT, broadcast, e-learning and corporate video"]),
 ]
 
 AI_SERVICES = [
@@ -94,6 +99,8 @@ FAQ = [
     ("Are your voice-overs done by real people?", "Yes. Our voice-over and dubbing services use real human voice artists only. AI voices are a separate service that you choose explicitly."),
     ("What's the difference between your human and AI services?", "Human services are performed by voice artists and linguists. AI services are faster and cheaper, for projects where speed and volume matter more than performance. They are quoted separately, and we never mix them without telling you."),
     ("Do you localise e-learning courses?", "Yes. E-learning localisation is a core service: translated course content, quizzes and on-screen text, plus human voice-over and subtitles, in any Indian language."),
+    ("Do you offer SDH and audio description?", "Yes. We create subtitles for the deaf and hard of hearing, with speaker IDs and sound cues, and audio description tracks for blind and low-vision viewers, in English and Indian languages."),
+    ("Can I try you out first?", "Yes. Send a clip of up to 30 seconds and we'll dub it into the language you need, free, so you can hear the quality before you commit. One free test per company."),
     ("Do you translate without voice-over?", "Yes. Translation is a service on its own — documents, websites, apps, courses and marketing in any Indian language."),
     ("How do you price?", "Voice-over and dubbing per finished minute, translation per word. Send the script or file and we'll quote the same day where we can."),
     ("Will you sign an NDA?", "Yes, before you share any files."),
@@ -126,6 +133,16 @@ PAGES["index.html"] = lambda: head("SmokyDuck Studio – Indic & Global Multimed
 <section class="sec"><div class="wrap statement">
 <p class="label rv">( Languages )</p>
 <p class="langs rv">{LANGS}</p>
+</div></section>
+
+<section class="sec" style="border-top:1px solid var(--line)"><div class="wrap statement">
+<p class="label rv">( Clients )</p>
+<div class="clients rv">
+<p class="label">Brands</p>
+<p class="names">{" · ".join(f"<span>{c}</span>" for c in CLIENTS)}</p>
+<p class="label">YouTube creators</p>
+<p class="names">{" · ".join(f"<span>{c}</span>" for c in CREATORS)}</p>
+</div>
 </div></section>
 
 <section class="sec marq" style="border-top:1px solid var(--line)"><div class="bg" aria-hidden="true"><span>AI Studio • AI Studio • AI Studio • AI Studio •&nbsp;</span></div>
@@ -186,21 +203,22 @@ PAGES["services.html"] = lambda: head("Hindi Dubbing, Voice-Over & E-learning Lo
 </div></section>
 """ + FOOT
 
-PAGES["work.html"] = lambda: head("Portfolio: Hindi Dubbing & Voice-Over Samples | SmokyDuck Studio – Indic & Global Multimedia Localization",
-    "Watch and listen: Hindi dubbing, animation dubbing, commercials and narration by the SmokyDuck Studio team.", "work.html") + nav("work.html") + \
-    pagehead("Portfolio", "Featured <em>Projects.</em>", "Hindi dubbing, animation, commercials and narration by our team. Real voices, real projects.") + """
+PAGES["work.html"] = lambda: head("Portfolio: Dubbing & Voice-Over Samples in Indian Languages | SmokyDuck Studio – Indic & Global Multimedia Localization",
+    "Watch and listen: dubbing, voice-over, animation and commercials in Hindi and other Indian languages by the SmokyDuck Studio team.", "work.html") + nav("work.html") + \
+    pagehead("Portfolio", "Featured <em>Projects.</em>", "Dubbing, voice-over, animation and commercials across Indian languages, by our team. Real voices, real projects.") + """
 <section class="sec" style="padding-top:80px"><div class="wrap"><div data-work="all"></div>
 <p class="rv" style="margin-top:72px;text-align:center"><a class="btn" href="https://drive.google.com/drive/folders/1brroOrcgjQAq9oTcISWgFzOkKJaJQJRE" target="_blank" rel="noopener">See more work →</a></p></div></section>
 """ + FOOT
 
-NEEDS = ["Voice-over (human)", "Dubbing (human)", "Translation", "Subtitling", "AI services", "Something else"]
+NEEDS = ["Voice-over (human)", "Dubbing (human)", "Translation", "Subtitling", "Accessibility (SDH / audio description)", "Free 30-second test dub", "AI services", "Something else"]
 PAGES["contact.html"] = lambda: head("Contact | SmokyDuck Studio – Indic & Global Multimedia Localization",
     "Get a quote for voice-over, dubbing, translation or subtitling in any Indian language. Email, WhatsApp or send us your brief.", "contact.html") + nav("contact.html") + \
     pagehead("Contact", "Let's <em>talk.</em>", "Tell us what you're making. We'll reply with a price and a plan.") + f"""
 <section class="sec light"><div class="wrap contact">
 <div class="ways rv"><p class="label">( Write or call )</p>
 <a class="u" data-email href="mailto:hello@smokyduckstudio.com">hello@smokyduckstudio.com</a><br>
-<a class="u" href="https://wa.me/918866666447" target="_blank" rel="noopener">+91 88666 66447</a><br><span class="muted" style="font-size:14px">WhatsApp or call</span></div>
+<a class="u" href="https://wa.me/918866666447" target="_blank" rel="noopener">+91 88666 66447</a><br><span class="muted" style="font-size:14px">WhatsApp or call</span>
+<div class="offer"><p class="label">( Free test )</p><h3>Hear it before you pay.</h3><p class="muted">Send a clip of up to 30 seconds and we'll dub it into the language you need, free. One free test per company.</p><a class="btn" href="contact.html?services=Free+30-second+test+dub#c-msg">Ask for a free test</a></div></div>
 <form class="form rv" data-sd-form novalidate>
 <input type="hidden" name="formType" value="Quote"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
 <div class="f2"><div><label for="c-name">Name *</label><input id="c-name" name="name" autocomplete="name" required></div>
