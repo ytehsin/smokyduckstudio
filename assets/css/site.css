@@ -307,3 +307,31 @@ footer .wa{display:table;margin-top:12px;font-size:clamp(16px,1.6vw,20px);font-w
 .sdchat.is-tawk .sdchat-panel{display:none}
 .sdchat-wait p{color:var(--grey);font-style:italic}
 .roles{list-style:none;padding:0;margin:0 0 28px;font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.25}
+
+/* hero: keyword line inside the h1 */
+.hero h1{margin-bottom:0}
+.hero h1 .wm{display:block}
+.hero h1 .h1tag{display:block;margin-top:clamp(40px,6vw,72px);font-family:var(--body);line-height:1.5}
+
+/* three ways to work (home) */
+.tracks{display:grid;gap:0;margin-top:48px;border-top:1px solid var(--ink)}
+@media(min-width:860px){.tracks{grid-template-columns:repeat(3,1fr)}}
+.track{display:block;padding:32px 28px 36px 0;border-bottom:1px solid var(--ink);transition:background .3s}
+@media(min-width:860px){.track{border-bottom:0;padding-right:36px}.track+.track{border-left:1px solid var(--ink);padding-left:36px}}
+.track .n{font-family:var(--display);font-weight:900;font-size:40px;color:#e5e5e5;line-height:1;transition:color .4s}
+.track:hover .n{color:var(--ink)}
+.track h3{font-size:clamp(28px,2.6vw,36px);text-transform:uppercase;margin:18px 0 12px}
+.track p{margin:0;font-size:16px;color:var(--grey-2)}
+.track .best{margin-top:16px;font-size:14px}
+.track .best b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+
+/* language keywords (services) */
+.langkw{list-style:none;padding:0;margin:0;display:grid;gap:14px 40px}
+@media(min-width:700px){.langkw{grid-template-columns:1fr 1fr}}
+.langkw li{font-size:17px;font-weight:300;color:var(--grey);border-bottom:1px solid var(--line);padding-bottom:12px}
+.langkw b{display:block;color:var(--paper);font-weight:700;font-size:20px;letter-spacing:-.01em}
+
+/* work page text, about lead */
+.worktext p{font-size:clamp(18px,1.7vw,21px);font-weight:300;color:var(--grey);max-width:720px;margin:0 0 22px}
+.worktext p .btn{margin-top:8px}
+.about .lead{font-size:19px;font-weight:300;margin-top:28px;max-width:560px}

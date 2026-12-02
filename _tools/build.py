@@ -11,8 +11,9 @@ NAV = [("about.html", "Who We Are"), ("services.html", "Services"), ("work.html"
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "#org", "name": "SmokyDuck Studio", "alternateName": "SmokyDuck Studio – Indic & Global Multimedia Localization", "slogan": "Indic & Global Multimedia Localization",
        "legalName": "Golden Throat Voice Studios", "taxID": "09BJYPP3395P1ZR", "founder": {"@type": "Person", "name": "Gagan Pathak"},
        "address": {"@type": "PostalAddress", "streetAddress": "402, Pushpanjali Seasons Monsoon Tower, Amar Vihar Police Chowki, Dayal Bagh", "addressLocality": "Agra", "addressRegion": "Uttar Pradesh", "postalCode": "282005", "addressCountry": "IN"},
-       "url": BASE, "email": "hello@smokyduckstudio.com", "logo": BASE + "assets/img/logo-512.png",
-       "description": "Hindi dubbing studio and Indian language localisation company: human voice-over, dubbing, translation, subtitling, accessibility (SDH and audio description) and e-learning localisation in all Indian languages, plus separate AI services.",
+       "url": BASE, "email": "hello@smokyduckstudio.com", "telephone": "+91-88666-66447",
+       "sameAs": ["https://www.instagram.com/smokyduckstudio/", "https://www.linkedin.com/in/smokyduck-studio-887451443/", "https://www.youtube.com/@smokyDuckStudio"], "logo": BASE + "assets/img/logo-512.png",
+       "description": "Indian-language dubbing and localisation studio: human voice-over, dubbing, translation, subtitling and accessibility (SDH and audio description) in every Indian language, plus hybrid (AI + human review) and AI services.",
        "areaServed": ["IN", "GB", "US", "AE"], "knowsLanguage": ["hi","bn","mr","te","ta","gu","ur","kn","ml","or","pa","as","en"]}
 
 def head(title, desc, path, extra=None, robots="index,follow"):
@@ -35,7 +36,7 @@ def head(title, desc, path, extra=None, robots="index,follow"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=12">
 {ldh}
 </head>
 <body>
@@ -62,9 +63,9 @@ FOOT = """</main>
 </div></footer>
 <div class="consent" id="consent" role="dialog" aria-label="Cookies"><p style="margin:0">May we use Google Analytics to see which pages are useful? It sets cookies only if you allow it.</p>
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
-<script src="assets/js/config.js?v=11"></script>
-<script src="assets/js/site.js?v=11" defer></script><script src="assets/js/chat.js?v=11" defer></script>
-<script src="assets/js/data.js?v=11" defer></script>
+<script src="assets/js/config.js?v=12"></script>
+<script src="assets/js/site.js?v=12" defer></script><script src="assets/js/chat.js?v=12" defer></script>
+<script src="assets/js/data.js?v=12" defer></script>
 </body>
 </html>
 """
@@ -72,7 +73,7 @@ FOOT = """</main>
 def pagehead(label, h1, lede):
     return f'<header class="head"><div class="wrap rv"><p class="label">( {label} )</p><h1>{h1}</h1><p>{lede}</p></div></header>'
 
-STATS = [("10M+", "views on videos we dubbed"), ("50+", "brands"), ("10+", "creators"), ("12+", "Indian languages")]
+STATS = [("50M+", "views on videos we dubbed"), ("50+", "brands"), ("10+", "creators"), ("12+", "Indian languages")]
 LOGOS = [("truecaller.png", "Truecaller", 40), ("cleartrip.svg", "Cleartrip", 38), ("remitly.svg", "Remitly", 40), ("decathlon.png", "Decathlon", 32)]
 CREATORS = [("Dantic", "https://www.youtube.com/@danticyt"), ("Yes Theory", "https://www.youtube.com/@yestheory"), ("Dr Insanity", "https://www.youtube.com/@drinsanitycrime"), ("Rafsan TheChotoBhai", "https://www.youtube.com/@rafsanthechotobhai"), ("Michele Molteni", "https://youtu.be/-qV15cWfAtU"), ("Progetto Happiness", "https://youtu.be/lhWgQxbgywc")]
 
@@ -91,6 +92,17 @@ SERVICES = [
      ["SDH subtitles with speaker IDs and sound cues", "Audio description tracks", "English and all Indian languages", "For OTT, broadcast, e-learning and corporate video"]),
 ]
 
+HYBRID = ("Hybrid Studio", "AI speed, human-checked. AI produces the first pass; our native linguists and voice directors review and correct it for pronunciation, meaning, cultural fit and timing, then finish the audio to broadcast standard.",
+    ["E-learning and training libraries", "Explainers and corporate video", "Large YouTube catalogues", "Native linguist review and final audio QC"])
+
+TRACKS = [
+    ("Human Studio", "Real voice artists and native linguists, directed and mixed for broadcast.", "Ads, films, series, animation, anything with emotion", "services.html#voiceover"),
+    ("Hybrid Studio", "AI does the first pass; native linguists and voice directors check and polish every line.", "E-learning, explainers, internal video, big libraries", "services.html#hybrid"),
+    ("AI Studio", "Fully AI dubbing, video and translation for maximum speed and volume.", "Drafts, internal use, very high volumes, tight budgets", "services.html#ai"),
+]
+
+LANG_KW = [("Hindi", "Hindi dubbing, Hindi voice-over and English to Hindi translation"), ("Bengali", "Bengali dubbing and voice-over"), ("Marathi", "Marathi dubbing and voice-over"), ("Telugu", "Telugu dubbing and voice-over"), ("Tamil", "Tamil dubbing and voice-over"), ("Gujarati", "Gujarati voice-over and translation"), ("Urdu", "Urdu voice-over and dubbing"), ("Kannada", "Kannada dubbing and voice-over"), ("Malayalam", "Malayalam dubbing and voice-over"), ("Odia", "Odia voice-over and translation"), ("Punjabi", "Punjabi voice-over and dubbing"), ("Assamese", "Assamese voice-over and translation"), ("English", "English voice-over and Indian-language to English translation")]
+
 AI_SERVICES = [
     ("AI Dubbing", "Rapid voice synthesis and lip-syncing for quick-turnaround projects."),
     ("AI Video Generation", "Localised visual assets and adaptations using generative models."),
@@ -99,8 +111,9 @@ AI_SERVICES = [
 
 FAQ = [
     ("Which languages do you work in?", "All Indian languages — including Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi and Assamese — plus English. Tell us the pair you need."),
-    ("Are your voice-overs done by real people?", "Yes. Our voice-over and dubbing services use real human voice artists only. AI voices are a separate service that you choose explicitly."),
-    ("What's the difference between your human and AI services?", "Human services are performed by voice artists and linguists. AI services are faster and cheaper, for projects where speed and volume matter more than performance. They are quoted separately, and we never mix them without telling you."),
+    ("Are your voice-overs done by real people?", "Yes. Our human voice-over and dubbing use real voice artists only. Hybrid and AI voices are separate options that you choose explicitly."),
+    ("What's the difference between human, hybrid and AI?", "Human: real voice artists and linguists, for ads, films and anything where performance matters. Hybrid: AI does the first pass and our native linguists and voice directors review and polish every line, for e-learning, explainers and big libraries. AI: fully automated, for maximum speed and volume. Each is clearly labelled and quoted separately, and we never use AI in your project without telling you."),
+    ("How fast can you deliver?", "Fast. Our turnaround is built for urgent work: tell us your deadline when you send the brief and we'll confirm a delivery time in the quote, often the same day."),
     ("Do you localise e-learning courses?", "Yes. E-learning localisation is a core service: translated course content, quizzes and on-screen text, plus human voice-over and subtitles, in any Indian language."),
     ("Do you offer SDH and audio description?", "Yes. We create subtitles for the deaf and hard of hearing, with speaker IDs and sound cues, and audio description tracks for blind and low-vision viewers, in English and Indian languages."),
     ("Can I try you out first?", "Yes. Send a clip of up to 30 seconds and we'll dub it into the language you need, free, so you can hear the quality before you commit. One free test per company."),
@@ -115,17 +128,16 @@ def faq_ld(items): return {"@context": "https://schema.org", "@type": "FAQPage",
 
 PAGES = {}
 
-PAGES["index.html"] = lambda: head("SmokyDuck Studio – Indic & Global Multimedia Localization | Hindi Dubbing Studio",
-    "SmokyDuck Studio is a Hindi dubbing studio and Indian language localisation company: human voice-over, dubbing, translation and e-learning localisation in every Indian language.", "index.html") + nav("") + f"""
+PAGES["index.html"] = lambda: head("Indian Language Dubbing & Voice-Over Studio | SmokyDuck",
+    "Human dubbing, voice-over, translation, subtitling and accessibility in every Indian language. Studios in Agra, Delhi and Mumbai. Free 30-second test.", "index.html") + nav("") + f"""
 <header class="hero"><div class="glow" aria-hidden="true"></div>
-<h1 class="rv">smoky<span class="d">D</span>uck.</h1>
-<p class="tagline rv">Indic &amp; Global Multimedia Localization</p>
+<h1 class="rv"><span class="wm">smoky<span class="d">D</span>uck.</span><span class="tagline h1tag">Indian-Language Dubbing &amp; Localisation Studio</span></h1>
 <p class="tagline2 rv"><span>Global Voices.</span> <span>Human Craft.</span> <span>AI Speed.</span></p>
 <p class="scroll" aria-hidden="true">Scroll to explore</p></header>
 
 <section class="sec"><div class="wrap statement">
 <p class="label rv">( Who We Are )</p>
-<h2 class="rv">Founded in Agra, SmokyDuck Studio brings languages and voices closer to audiences across India and around the world — with recording studios in Agra, Delhi and Mumbai.</h2>
+<h2 class="rv">SmokyDuck Studio is an Indian-language dubbing and localisation studio, with recording studios in Agra, Delhi and Mumbai and translators all over the globe. We help brands, broadcasters, educators and creators speak to audiences across India in their own language, with native voice artists, careful translation and broadcast-ready sound.</h2>
 </div></section>
 
 <section class="sec clients-sec" style="border-top:1px solid var(--line)"><div class="wrap">
@@ -148,58 +160,60 @@ PAGES["index.html"] = lambda: head("SmokyDuck Studio – Indic & Global Multimed
 <p class="langs rv">{LANGS}</p>
 </div></section>
 
+<section class="sec light"><div class="wrap">
+<p class="label rv" style="color:#5f5f5a">( Three ways to work )</p><h2 class="big rv" style="font-size:clamp(44px,6vw,84px)">Human. Hybrid. AI.</h2>
+<p class="rv" style="font-size:clamp(18px,1.8vw,22px);font-weight:300;color:var(--grey-2);max-width:640px;margin:20px 0 0">Pick the level of human craft your project needs. Every option is clearly labelled and quoted on its own.</p>
+<div class="tracks rv">{"".join(f'<a class="track" href="{u}"><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p><p class="best"><b>Best for</b> {b}</p></a>' for i,(t,d,b,u) in enumerate(TRACKS))}</div>
+</div></section>
+
 
 <section class="sec marq" style="border-top:1px solid var(--line)"><div class="bg" aria-hidden="true"><span>AI Studio • AI Studio • AI Studio • AI Studio •&nbsp;</span></div>
 <div class="wrap two">
-<div class="rv"><p class="label">( Separate from our human studio )</p><h2>The AI Advantage.</h2><p class="muted" style="font-size:20px;font-weight:300;max-width:440px">For projects where speed and volume matter most, we run a separate set of AI services — clearly labelled and quoted on their own.</p>
+<div class="rv"><p class="label">( AI Studio )</p><h2>The AI Advantage.</h2><p class="muted" style="font-size:20px;font-weight:300;max-width:440px">For projects where speed and volume matter most, our AI studio runs fully automated services. Want a human check on top? Choose Hybrid.</p>
 <a class="btn" href="services.html#ai" style="margin-top:20px">AI services</a></div>
 <div class="ai-list rv">{"".join(f'<div><h4>{i+1}. {t}</h4><p class="muted">{d}</p></div>' for i,(t,d) in enumerate(AI_SERVICES))}</div>
 </div></section>
 
 """ + FOOT
 
-PAGES["about.html"] = lambda: head("Who We Are | SmokyDuck Studio – Indic & Global Multimedia Localization",
-    "SmokyDuck Studio is an Indic and global multimedia localization studio: human voice-over, dubbing, translation and e-learning localisation in every Indian language.", "about.html") + nav("about.html") + \
+PAGES["about.html"] = lambda: head("About SmokyDuck Studio | Indian Language Localisation",
+    "SmokyDuck Studio adapts films, ads, e-learning and digital content into every Indian language with native voice artists and linguists.", "about.html") + nav("about.html") + \
     pagehead("Who We Are", "Who we <em>are.</em>", "SmokyDuck Studio – Indic &amp; Global Multimedia Localization.") + """
 <section class="sec"><div class="wrap about">
 <div class="rv">
-<p class="label">( Our Story )</p>
-<h2>Bringing languages and voices closer to their audiences.</h2>
-<p class="muted" style="font-size:19px;font-weight:300;margin-top:28px;max-width:560px">Founded in Agra, SmokyDuck Studio brings languages and voices closer to audiences across India and around the world. With recording studios in Agra, Delhi and Mumbai, we combine professional voice artists and native-language linguists to create content that sounds natural, connects culturally and speaks directly to its intended audience.</p>
-<p class="muted" style="font-size:19px;font-weight:300;max-width:560px">From translation and localisation to voice-over, dubbing and subtitling, we offer end-to-end language solutions for TV commercials, animation, e-learning, corporate films and digital content. Whether it's adapting a message into another language or bringing a character to life in a different voice, we make sure nothing gets lost in translation.</p>
+<p class="label">( Who we are )</p>
+<h2>Content that sounds made for its audience.</h2>
+<p class="muted lead">SmokyDuck Studio is a multimedia localisation studio specialising in Indian languages. We adapt films, series, commercials, e-learning and digital content into Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi, Assamese and every other Indian language, plus English, so it sounds as if it was made for that audience from the start.</p>
 </div>
 <div class="reel big rv"><video controls playsinline preload="metadata" poster="assets/media/voices-reel.jpg" src="assets/media/voices-reel.mp4" aria-label="Gagan, co-founder, introduces SmokyDuck Studio"></video></div>
 </div></section>
 
 <section class="sec light"><div class="wrap">
-<p class="label rv" style="color:#5f5f5a">( What We Believe )</p>
 <div class="rows rv">
-<div class="row"><span class="n">01</span><div><h3>Human voices first</h3><p>Our voice-over and dubbing are performed by real artists. A voice carries emotion, timing and culture that an audience feels.</p></div></div>
-<div class="row"><span class="n">02</span><div><h3>Every Indian language</h3><p>Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi, Assamese and more, plus English, each handled by native speakers.</p></div></div>
-<div class="row"><span class="n">03</span><div><h3>Human and AI, kept apart</h3><p>Our AI services are a separate offering for speed and scale. We never mix them into human work without telling you.</p></div></div>
-<div class="row"><span class="n">04</span><div><h3>Artists come first</h3><p>We never publish, share or clone an artist's voice without their written consent, and every recording is licensed for an agreed use.</p></div></div>
+<div class="row"><span class="n">01</span><div><h3>Our story</h3><p>SmokyDuck grew out of Golden Throat Voice Studios, a voice production house whose work has been heard in commercials for brands such as Truecaller, Cleartrip, Remitly and Decathlon and on YouTube channels watched around the world. One belief drives both: a message only lands when it sounds natural to the person hearing it. SmokyDuck takes that craft across languages. Today we're an end-to-end localisation team, with recording studios in Agra, Delhi and Mumbai, a roster of professional voice artists, and native linguists and translators around the globe. Videos we've dubbed have passed 50 million views.</p></div></div>
+<div class="row"><span class="n">02</span><div><h3>What we do</h3><p>Voice-over, dubbing, translation, subtitling and accessibility (SDH and audio description), delivered by people, not machines. For projects that need speed with a safety net, our Hybrid Studio pairs AI with human review: AI produces the first pass, and our native linguists and voice directors check and polish every line. And where speed and volume matter most, our AI Studio offers AI dubbing, AI video and AI-assisted translation. Every option is clearly labelled and quoted on its own.</p></div></div>
+<div class="row"><span class="n">03</span><div><h3>How we work</h3><p>Every project is cast or staffed to fit: the right voice for a character, the right linguist for the subject. Sessions are directed, translations are adapted rather than literal, and a second native speaker reviews everything before it leaves the studio. We sign your NDA before you share a single file, and we never clone or reuse an artist's voice without their written consent. And when it's urgent, our turnaround is built for speed.</p></div></div>
+<div class="row"><span class="n">04</span><div><h3>The company</h3><p>SmokyDuck Studio is an imprint of Golden Throat Voice Studios, an independent voice production house based in Agra, India, founded and led by a professional voice artist. Golden Throat runs the studios, contracts and invoicing, so you work with an established, registered business, while SmokyDuck focuses on what it does best: taking your content into every Indian language. Company details are on our <a class="u" href="legal.html">legal page</a>.</p></div></div>
 </div></div></section>
-
-<section class="sec"><div class="wrap statement">
-<p class="label rv">( How We Work )</p>
-<div class="ai-list rv">
-<div><h4>1. Brief</h4><p class="muted">Send the script, video or file, the languages and your deadline.</p></div>
-<div><h4>2. Cast &amp; plan</h4><p class="muted">We match voices or linguists to your project and confirm price and timeline.</p></div>
-<div><h4>3. Record &amp; translate</h4><p class="muted">Directed recording sessions and native translation, synced to picture where needed.</p></div>
-<div><h4>4. Check &amp; deliver</h4><p class="muted">A second native speaker reviews everything before delivery in the formats you need.</p></div>
-</div>
-</div></section>
 """ + FOOT
 
-PAGES["services.html"] = lambda: head("Hindi Dubbing, Voice-Over & E-learning Localisation | SmokyDuck Studio – Indic & Global Multimedia Localization",
-    "Hindi dubbing, voice-over, translation, subtitling and e-learning localisation in all Indian languages by real voice artists and native linguists, plus separate AI services.", "services.html", [faq_ld(FAQ)]) + nav("services.html") + \
-    pagehead("Services", "What we <em>do.</em>", "Two studios. Our human studio — real voice artists and native linguists in every Indian language. And a separate AI studio for speed and scale.") + f"""
+PAGES["services.html"] = lambda: head("Dubbing, Voice-Over & Translation Services | SmokyDuck",
+    "Voice-over, dubbing, translation, subtitling, SDH and audio description in all Indian languages, plus hybrid and AI options. Quotes the same day.", "services.html", [faq_ld(FAQ)]) + nav("services.html") + \
+    pagehead("Services", "What we <em>do.</em>", "Three ways to work. Human: real voice artists and native linguists in every Indian language. Hybrid: AI speed with human review. AI: maximum speed and scale.") + f"""
 <section class="sec light"><div class="wrap"><p class="label rv" style="color:#5f5f5a">( Human Studio )</p><h2 class="big rv" style="font-size:clamp(44px,6vw,84px)">Real people.</h2><div class="rows">
 {"".join(f'<div class="row rv" id="{t.lower().replace("-","").replace(" ","")}"><span class="n">0{i+1}</span><div><h3>{t}</h3><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul></div></div>' for i,(t,d,l) in enumerate(SERVICES))}
 </div></div></section>
-<section class="sec" id="ai"><div class="wrap two">
-<div class="rv"><p class="label">( AI Studio )</p><h2>AI services.</h2><p class="muted" style="font-size:20px;font-weight:300;max-width:440px">A separate offering for fast, high-volume work. Quoted on its own and never mixed into our human services without your say.</p></div>
+<section class="sec" id="hybrid"><div class="wrap two">
+<div class="rv"><p class="label">( Hybrid Studio )</p><h2>AI speed, human-checked.</h2><p class="muted" style="font-size:20px;font-weight:300;max-width:440px">{HYBRID[1]}</p></div>
+<div class="ai-list rv">{"".join(f'<div><h4>{i+1}. {x}</h4></div>' for i,x in enumerate(HYBRID[2]))}</div>
+</div></section>
+<section class="sec" id="ai" style="border-top:1px solid var(--line)"><div class="wrap two">
+<div class="rv"><p class="label">( AI Studio )</p><h2>AI services.</h2><p class="muted" style="font-size:20px;font-weight:300;max-width:440px">Fully automated, for fast, high-volume work. Quoted on its own and never used in your project without your say.</p></div>
 <div class="ai-list rv">{"".join(f'<div><h4>{i+1}. {t}</h4><p class="muted">{d}</p></div>' for i,(t,d) in enumerate(AI_SERVICES))}</div>
+</div></section>
+<section class="sec" style="border-top:1px solid var(--line)"><div class="wrap statement">
+<p class="label rv">( Languages )</p>
+<ul class="langkw rv">{"".join(f"<li><b>{l}</b> {d}</li>" for l,d in LANG_KW)}<li><b>And more</b> every other Indian language, on request</li></ul>
 </div></section>
 <section class="sec" style="border-top:1px solid var(--line)"><div class="wrap statement">
 <p class="label rv">( Questions )</p>
@@ -207,15 +221,32 @@ PAGES["services.html"] = lambda: head("Hindi Dubbing, Voice-Over & E-learning Lo
 </div></section>
 """ + FOOT
 
-PAGES["work.html"] = lambda: head("Portfolio: Dubbing & Voice-Over Samples in Indian Languages | SmokyDuck Studio – Indic & Global Multimedia Localization",
-    "Watch and listen: dubbing, voice-over, animation and commercials in Hindi and other Indian languages by the SmokyDuck Studio team.", "work.html") + nav("work.html") + \
+PAGES["work.html"] = lambda: head("Dubbing & Voice-Over Samples | SmokyDuck Studio",
+    "Hear our dubbing and voice-over: TV commercials, animation and YouTube in Hindi and other Indian languages, by native voice artists.", "work.html", [WORK_LD]) + nav("work.html") + \
     pagehead("Portfolio", "Featured <em>Projects.</em>", "Dubbing, voice-over, animation and commercials across Indian languages, by our team. Real voices, real projects.") + """
 <section class="sec" style="padding-top:80px"><div class="wrap"><div data-work="all"></div>
 <p class="rv" style="margin-top:72px;text-align:center"><a class="btn" href="https://drive.google.com/drive/folders/1brroOrcgjQAq9oTcISWgFzOkKJaJQJRE" target="_blank" rel="noopener">See more work →</a></p></div></section>
+
+<section class="sec" style="border-top:1px solid var(--line)"><div class="wrap statement">
+<p class="label rv">( What you're hearing )</p>
+<div class="rv worktext">
+<p>Every sample here was voiced by real artists from our roster and produced in our studios in Agra, Delhi and Mumbai. The commercials show Hindi voice-over for national TV campaigns: casting a voice that fits the brand, then directing it for warmth, energy and timing down to the frame. The animated short shows full character dubbing, where every role is cast separately, performed to picture and lip-synced so the story plays as if it was made in Hindi.</p>
+<p>Beyond what's on this page, our team has dubbed YouTube channels for creators including Yes Theory, Dantic and Dr Insanity, voiced campaigns for brands such as Truecaller, Cleartrip, Remitly and Decathlon, and localised e-learning courses, explainers, IVR and corporate films. Videos we've dubbed have passed 50 million views.</p>
+<p>We work in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi, Assamese and every other Indian language, plus English. Want to hear your own content in another language? Send us a clip of up to 30 seconds and we'll dub it free.</p>
+<p><a class="btn" href="contact.html?services=Free+30-second+test+dub#c-msg">Get a free 30-second test</a></p>
+</div>
+</div></section>
 """ + FOOT
 
-NEEDS = ["Voice-over (human)", "Dubbing (human)", "Translation", "Subtitling", "Accessibility (SDH / audio description)", "Free 30-second test dub", "AI services", "Something else"]
-PAGES["contact.html"] = lambda: head("Contact | SmokyDuck Studio – Indic & Global Multimedia Localization",
+WORK_LD = {"@context": "https://schema.org", "@graph": [
+    {"@type": "VideoObject", "name": n, "description": d, "thumbnailUrl": BASE + "assets/media/" + t, "contentUrl": BASE + "assets/media/" + v, "uploadDate": "2026-11-25", "inLanguage": "hi", "publisher": {"@id": BASE + "#org"}}
+    for n, d, v, t in [
+        ("Hindi TV commercial: food brand", "Hindi voice-over for a food brand's TV commercial, by SmokyDuck Studio.", "ad-food-brand.mp4", "ad-food-brand.jpg"),
+        ("Hindi TV commercial: coffee brand", "Hindi voice-over for a coffee brand's TV commercial, by SmokyDuck Studio.", "ad-coffee-brand.mp4", "ad-coffee-brand.jpg"),
+        ("Hindi TV commercial: food delivery", "Hindi voice-over for a food-delivery app's TV commercial, by SmokyDuck Studio.", "brand-film.mp4", "brand-film.jpg")]]}
+
+NEEDS = ["Voice-over (human)", "Dubbing (human)", "Translation", "Subtitling", "Accessibility (SDH / audio description)", "Free 30-second test dub", "Hybrid (AI + human review)", "AI services", "Something else"]
+PAGES["contact.html"] = lambda: head("Contact & Free Test Dub | SmokyDuck Studio",
     "Get a quote for voice-over, dubbing, translation or subtitling in any Indian language. Email, WhatsApp or send us your brief.", "contact.html") + nav("contact.html") + \
     pagehead("Contact", "Let's <em>talk.</em>", "Tell us what you're making. We'll reply with a price and a plan.") + f"""
 <section class="sec light"><div class="wrap contact">
@@ -240,7 +271,7 @@ PAGES["contact.html"] = lambda: head("Contact | SmokyDuck Studio – Indic & Glo
 
 
 ROLES = ["Voice artist (voice-over)", "Dubbing artist", "Translator / linguist", "Subtitler", "Sound engineer / mixer", "Something else"]
-PAGES["careers.html"] = lambda: head("Careers: Voice Artists & Linguists | SmokyDuck Studio – Indic & Global Multimedia Localization",
+PAGES["careers.html"] = lambda: head("Careers: Voice Artists & Linguists | SmokyDuck",
     "Join SmokyDuck Studio's roster: voice artists, dubbing artists, translators, subtitlers and sound engineers in every Indian language.", "careers.html") + nav("") + \
     pagehead("Careers", "Join the <em>flock.</em>", "We're always looking for great voices and native linguists in every Indian language.") + f"""
 <section class="sec light"><div class="wrap contact">
@@ -265,7 +296,7 @@ PAGES["careers.html"] = lambda: head("Careers: Voice Artists & Linguists | Smoky
 </form></div></section>
 """ + FOOT
 
-PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio – Indic & Global Multimedia Localization", "How SmokyDuck Studio handles your data, and the terms for our services.", "legal.html") + nav("") + \
+PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio", "How SmokyDuck Studio handles your data, and the terms for our services.", "legal.html") + nav("") + \
     pagehead("Legal", "Privacy &amp; <em>Terms.</em>", f"Last updated {TODAY}.") + """
 <section class="sec" style="padding-top:40px"><div class="wrap prose">
 <h2>Who we are</h2>
@@ -291,7 +322,7 @@ PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio – Indic
 """ + FOOT
 
 def notfound():
-    s = head("Page not found | SmokyDuck Studio – Indic & Global Multimedia Localization", "This page doesn't exist.", "404.html", robots="noindex") + nav("") + \
+    s = head("Page not found | SmokyDuck Studio", "This page doesn't exist.", "404.html", robots="noindex") + nav("") + \
         pagehead("404", "Dead <em>air.</em>", 'This page doesn\'t exist. <a class="u" href="index.html" style="color:#f4f4f0">Back home →</a>') + FOOT
     s = re.sub(r'(href|src)="(?!https?:|mailto:|#|/)([^"]+)"', r'\1="/\2"', s)
     return s

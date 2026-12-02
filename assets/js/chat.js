@@ -20,8 +20,13 @@
     { k: ["free", "test", "trial", "try"],
       a: "Yes, you can try us first. Send a clip of up to 30 seconds and we'll dub it into the language you need, free, so you can hear the quality before you commit. One free test per company.",
       link: ["Ask for a free test", "contact.html?services=Free+30-second+test+dub#c-msg"] },
+    { k: ["hybrid", "ai + human", "ai and human", "human review", "post-edit", "post edit"],
+      a: "Our Hybrid Studio gives you AI speed with a human safety net: AI does the first pass, then our native linguists and voice directors check and polish every line. Great for e-learning, explainers and big video libraries. It's quoted separately.",
+      link: ["Ask for a hybrid quote", "contact.html?services=Hybrid+%28AI+%2B+human+review%29#c-msg"] },
     { k: ["ai ", " ai", "artificial", "clone", "synthetic", "machine"],
-      a: "Our human services are done by real voice artists and linguists. AI services (AI dubbing, AI video, AI-assisted translation) are separate, faster and cheaper, and quoted separately. We never mix them without telling you." },
+      a: "Three ways to work: Human (real voice artists and linguists), Hybrid (AI first pass, checked and polished by native linguists) and AI (fully automated, fastest). Each is clearly labelled and quoted separately, and we never use AI in your project without telling you." },
+    { k: ["urgent", "rush", "fast", "deadline", "turnaround", "tat", "asap", "quick"],
+      a: "Quack, we're quick! Our turnaround is built for urgent jobs. Tell us your deadline and we'll confirm a delivery time in the quote, often the same day. For the fastest reply, ping us on WhatsApp.", wa: true },
     { k: ["real", "human", "voice artist", "actor", "people"],
       a: "Yes, our voice-over and dubbing use real human voice artists only. AI voices are a separate service you choose explicitly." },
     { k: ["nda", "confidential", "secure", "security", "privacy"],
@@ -44,7 +49,7 @@
     { k: ["where", "location", "studio", "agra", "delhi", "mumbai", "office"],
       a: "We're based in Agra, with recording studios in Agra, Delhi and Mumbai." },
     { k: ["service", "what do you do", "offer"],
-      a: "Our human studio does voice-over, dubbing, translation, subtitling and accessibility (SDH and audio description). Our AI studio does AI dubbing, AI video and AI-assisted translation, quoted separately. What's your project?" }
+      a: "Our human studio does voice-over, dubbing, translation, subtitling and accessibility (SDH and audio description). Our Hybrid Studio pairs AI with human review, and our AI Studio does AI dubbing, AI video and AI-assisted translation. What's your project?" }
   ];
   var HUMAN = ["human", "person", "someone", "talk to", "speak", "call", "whatsapp", "agent", "representative", "contact", "phone", "number"];
   var GREET = /^(hi|hello|hey|namaste|hii+|good (morning|afternoon|evening))\b/i;
