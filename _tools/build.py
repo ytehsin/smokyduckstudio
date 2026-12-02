@@ -9,7 +9,7 @@ E = html.escape
 NAV = [("about.html", "Who We Are"), ("services.html", "Services"), ("work.html", "Work"), ("contact.html", "Contact")]
 
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": BASE + "#org", "name": "SmokyDuck Studio", "alternateName": "SmokyDuck Studio – Indic & Global Multimedia Localization", "slogan": "Indic & Global Multimedia Localization",
-       "legalName": "Golden Throat Voice Studios", "taxID": "09BJYPP3395P1ZR", "founder": {"@type": "Person", "name": "Gagan Pathak"},
+       "legalName": "Golden Throat Voice Studios", "founder": {"@type": "Person", "name": "Gagan Pathak"},
        "address": {"@type": "PostalAddress", "streetAddress": "402, Pushpanjali Seasons Monsoon Tower, Amar Vihar Police Chowki, Dayal Bagh", "addressLocality": "Agra", "addressRegion": "Uttar Pradesh", "postalCode": "282005", "addressCountry": "IN"},
        "url": BASE, "email": "hello@smokyduckstudio.com", "telephone": "+91-88666-66447",
        "sameAs": ["https://www.instagram.com/smokyduckstudio/", "https://www.linkedin.com/in/smokyduck-studio-887451443/", "https://www.youtube.com/@smokyDuckStudio"], "logo": BASE + "assets/img/logo-512.png",
@@ -59,7 +59,7 @@ FOOT = """</main>
 <a class="mail u" data-email href="mailto:hello@smokyduckstudio.com">hello@smokyduckstudio.com</a>
 <a class="wa u" href="https://wa.me/918866666447" target="_blank" rel="noopener">WhatsApp +91 88666 66447 →</a></div>
 <div class="foot"><nav><a class="u" data-social="instagram" href="https://www.instagram.com/smokyduckstudio/" target="_blank" rel="noopener">Instagram</a><a class="u" data-social="linkedin" href="https://www.linkedin.com/in/smokyduck-studio-887451443/" target="_blank" rel="noopener">LinkedIn</a><a class="u" data-social="youtube" href="https://www.youtube.com/@smokyDuckStudio" target="_blank" rel="noopener">YouTube</a><a class="u" href="careers.html">Careers</a><a class="u" href="legal.html">Privacy &amp; Terms</a></nav>
-<span class="c">© <span data-year>2026</span> SmokyDuck Studio, an imprint of Golden Throat Voice Studios · GSTIN 09BJYPP3395P1ZR</span></div>
+<span class="c">© <span data-year>2026</span> SmokyDuck Studio, an imprint of Golden Throat Voice Studios</span></div>
 </div></footer>
 <div class="consent" id="consent" role="dialog" aria-label="Cookies"><p style="margin:0">May we use Google Analytics to see which pages are useful? It sets cookies only if you allow it.</p>
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
