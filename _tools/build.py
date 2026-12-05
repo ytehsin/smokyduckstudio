@@ -242,7 +242,7 @@ PAGES["work.html"] = lambda: head("Dubbing & Voice-Over Samples | SmokyDuck Stud
 <p>Every sample here was voiced by real artists from our roster and produced in our studios in Agra, Delhi and Mumbai. The commercials show Hindi voice-over for national TV campaigns: casting a voice that fits the brand, then directing it for warmth, energy and timing down to the frame. The animated short shows full character dubbing, where every role is cast separately, performed to picture and lip-synced so the story plays as if it was made in Hindi.</p>
 <p>Beyond what's on this page, our team has dubbed YouTube channels for creators including Yes Theory, Dantic and Dr Insanity, voiced campaigns for brands such as Truecaller, Cleartrip, Remitly and Decathlon, and localised e-learning courses, explainers, IVR and corporate films. Videos we've dubbed have passed 50 million views.</p>
 <p>We work in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi, Assamese and every other Indian language, plus English. Want to hear your own content in another language? Send us a clip of up to 30 seconds and we'll dub it free.</p>
-<p><a class="btn" href="contact.html?services=Free+30-second+test+dub#c-msg">Get a free 30-second test</a></p>
+<p><a class="btn" href="contact.html?need=Free+30-second+test+dub#quote">Get a free 30-second test</a></p>
 </div>
 </div></section>
 """ + FOOT
@@ -254,7 +254,66 @@ WORK_LD = {"@context": "https://schema.org", "@graph": [
         ("Hindi TV commercial: coffee brand", "Hindi voice-over for a coffee brand's TV commercial, by SmokyDuck Studio.", "ad-coffee-brand.mp4", "ad-coffee-brand.jpg"),
         ("Hindi TV commercial: food delivery", "Hindi voice-over for a food-delivery app's TV commercial, by SmokyDuck Studio.", "brand-film.mp4", "brand-film.jpg")]]}
 
-NEEDS = ["Voice-over (human)", "Dubbing (human)", "Translation", "Subtitling", "Accessibility (SDH / audio description)", "Free 30-second test dub", "Hybrid (AI + human review)", "AI services", "Something else"]
+QUOTE_SERVICES = [("Voice-over", "Ads, e-learning, narration"), ("Dubbing", "Films, series, animation, YouTube"), ("Translation", "Scripts, documents, apps"), ("Subtitling", "Subtitles and captions"), ("Accessibility", "SDH and audio description")]
+TARGET_LANGS = ["Hindi", "Bengali", "Marathi", "Telugu", "Tamil", "Gujarati", "Urdu", "Kannada", "Malayalam", "Odia", "Punjabi", "Assamese", "English", "Bhojpuri"]
+
+def quote_form(demo=False):
+    return f"""<form class="form sf" id="quote" data-steps data-endpoint="api/submit.php" data-crm data-fallback="hello@smokyduckstudio.com"{" data-demo" if demo else ""} novalidate>
+<input type="hidden" name="formType" value="Quote"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
+<div class="sf-top"><p class="label">( Start a project )</p><span class="sf-count" aria-live="polite"></span></div>
+<div class="sf-bar" aria-hidden="true"><i></i></div>
+
+<fieldset class="step" data-auto><legend>How can we help?</legend>
+<p class="hint">A few quick questions, then a price and a plan from a person.</p>
+<div class="sf-opts" data-need="need">{opt("need", "Get a quote", "Price and delivery time", 1)}{opt("need", "Free 30-second test dub", "Hear it before you pay", 2)}
+<a class="sf-opt link" href="https://wa.me/918866666447" target="_blank" rel="noopener"><span class="n">03</span><span class="t">Just a quick question</span><span class="s">WhatsApp us →</span></a></div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-if="need:Get a quote"><legend>What do you need?</legend>
+<p class="hint">Choose as many as you like.</p>
+<div class="sf-opts" data-need="services[]">{"".join(opt("services[]", s, sub, i + 1, "checkbox") for i, (s, sub) in enumerate(QUOTE_SERVICES))}</div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-auto data-if="need:Get a quote"><legend>Human, hybrid or AI?</legend>
+<p class="hint">Each is quoted on its own. We never use AI without telling you.</p>
+<div class="sf-opts" data-need="mode">{opt("mode", "Human", "Real voices and linguists", 1)}{opt("mode", "Hybrid", "AI first pass, human review", 2)}{opt("mode", "AI", "Fastest, highest volume", 3)}{opt("mode", "Not sure yet", "We'll suggest one", 4)}</div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Into which languages?</legend>
+<p class="hint">Tap every language you need.</p>
+<div class="fields"><div><label for="q-from">From (the original language)</label><input id="q-from" name="sourceLanguage" placeholder="e.g. English"></div></div>
+<div class="sf-words" data-need="targetLanguages[]" data-msg="Pick at least one language, or type it below.">{"".join(f'<label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="{l}"><span>{l}</span></label>' for l in TARGET_LANGS)}</div>
+<div class="fields"><div><label for="q-lang2">Another language</label><input id="q-lang2" name="targetLanguages[]" placeholder="e.g. Sindhi, Konkani, Arabic"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-if="need:Get a quote"><legend>How long, and by when?</legend>
+<div class="sf-opts" data-need="length" data-msg="Pick roughly how long it is.">{opt("length", "Under 5 minutes", "", 1)}{opt("length", "5 to 30 minutes", "", 2)}{opt("length", "30 minutes to 2 hours", "", 3)}{opt("length", "Longer, or a series", "", 4)}{opt("length", "It's text, not video", "We price per word", 5)}</div>
+<div class="fields"><div><label for="q-date">Deadline (optional)</label><input id="q-date" name="deadline" type="date"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Tell us about it.</legend>
+<p class="hint" data-if="need:Get a quote">Where it will be used, the voice you want, anything we should know.</p>
+<p class="hint" data-if="need:Free 30-second test dub">Share a link to a clip of up to 30 seconds. One free test per company.</p>
+<div class="fields"><div><label for="q-link">Link to the script or video</label><input id="q-link" name="link" type="url" placeholder="Google Drive, YouTube, Dropbox or WeTransfer" data-msg="Please paste a full link, starting with https://"></div>
+<div><label for="q-msg">About the project *</label><textarea id="q-msg" name="message" required data-msg="Please tell us a little about the project." placeholder="e.g. a 60-second ad for TV and YouTube, warm female voice, needed in Tamil and Bengali"></textarea></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Last thing: who are you?</legend>
+<div class="fields">
+<div><label for="q-name">Your name *</label><input id="q-name" name="name" autocomplete="name" required data-msg="Please tell us your name."></div>
+<div class="f2"><div><label for="q-email">Email *</label><input id="q-email" name="email" type="email" autocomplete="email" required data-msg="Please add an email we can reply to."></div>
+<div><label for="q-phone">Phone / WhatsApp</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+<div><label for="q-co">Company</label><input id="q-co" name="company" autocomplete="organization"></div>
+<label class="check"><input type="checkbox" name="consent" value="yes" required data-msg="Please tick the box so we can reply."><span>I agree SmokyDuck Studio may keep these details to reply to me (<a href="legal.html">privacy</a>).</span></label></div>
+<div class="sf-act"><button class="btn" type="submit" data-label="Send">Send</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step end" data-end><legend>Thank you<span data-who></span>. <em>It's with us.</em></legend>
+<p>A person will reply with a price and a plan, usually the same day.</p>
+<p><a class="u" href="work.html">Meanwhile, see our work →</a></p></fieldset>
+
+<div class="sf-foot"><button class="sf-back" type="button" hidden>← Back</button><span></span></div>
+</form>"""
+
 PAGES["contact.html"] = lambda: head("Contact & Free Test Dub | SmokyDuck Studio",
     "Get a quote for voice-over, dubbing, translation or subtitling in any Indian language. Email, WhatsApp or send us your brief.", "contact.html") + nav("contact.html") + \
     pagehead("Contact", "Let's <em>talk.</em>", "Tell us what you're making. We'll reply with a price and a plan.") + f"""
@@ -262,24 +321,12 @@ PAGES["contact.html"] = lambda: head("Contact & Free Test Dub | SmokyDuck Studio
 <div class="ways rv"><p class="label">( Write or call )</p>
 <a class="u" data-email href="mailto:hello@smokyduckstudio.com">hello@smokyduckstudio.com</a><br>
 <a class="u" href="https://wa.me/918866666447" target="_blank" rel="noopener">+91 88666 66447</a><br><span class="muted" style="font-size:14px">WhatsApp or call</span>
-<div class="offer"><p class="label">( Free test )</p><h3>Hear it before you pay.</h3><p class="muted">Send a clip of up to 30 seconds and we'll dub it into the language you need, free. One free test per company.</p><a class="btn" href="contact.html?services=Free+30-second+test+dub#c-msg">Ask for a free test</a></div></div>
-<form class="form rv" data-sd-form novalidate>
-<input type="hidden" name="formType" value="Quote"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
-<div class="f2"><div><label for="c-name">Name *</label><input id="c-name" name="name" autocomplete="name" required></div>
-<div><label for="c-email">Email *</label><input id="c-email" name="email" type="email" autocomplete="email" required></div></div>
-<div class="f2"><div><label for="c-company">Company</label><input id="c-company" name="company" autocomplete="organization"></div>
-<div><label for="c-need">What do you need?</label><select id="c-need" name="services">{"".join(f"<option>{n}</option>" for n in NEEDS)}</select></div></div>
-<div class="f2"><div><label for="c-lang">Languages</label><input id="c-lang" name="targetLanguages" placeholder="e.g. English → Tamil, Bengali"></div>
-<div><label for="c-voice">Voice (optional)</label><input id="c-voice" name="voice" placeholder="A voice from our roster, or the sound you want"></div></div>
-<div><label for="c-msg">Tell us about the project *</label><textarea id="c-msg" name="message" required placeholder="Length, deadline, where it will be used, a link to the script or video…"></textarea></div>
-<label class="check"><input type="checkbox" name="consent" value="yes" required><span>I agree SmokyDuck Studio may keep these details to reply to me (<a href="legal.html">privacy</a>).</span></label>
-<div class="status" role="status" aria-live="polite"></div>
-<div><button class="btn" type="submit">Send</button></div>
-</form></div></section>
+<div class="offer"><p class="label">( Free test )</p><h3>Hear it before you pay.</h3><p class="muted">Send a clip of up to 30 seconds and we'll dub it into the language you need, free. One free test per company.</p><a class="btn" href="contact.html?need=Free+30-second+test+dub#quote">Ask for a free test</a></div></div>
+{quote_form()}</div></section>
 """ + FOOT
 
 
-SKILLS = [("Translation", "Scripts, subtitles, documents"), ("Subtitling", "Timing, SDH, captions"), ("Voice-over", "Ads, e-learning, narration"), ("Dubbing", "Films, series, animation, YouTube"), ("Sound & mixing", "Recording, editing, mix")]
+SKILLS = [("Translation", "Scripts, subtitles, documents"), ("Subtitling", "Timing, SDH, captions"), ("Voice-over", "Ads, e-learning, narration"), ("Dubbing", "Films, series, animation, YouTube")]
 CAREER_LANGS = ["Hindi", "English", "Bengali", "Marathi", "Telugu", "Tamil", "Gujarati", "Urdu", "Kannada", "Malayalam", "Odia", "Punjabi", "Assamese", "Bhojpuri", "Maithili", "Konkani", "Sindhi", "Nepali", "Kashmiri", "Manipuri", "Sanskrit"]
 
 def opt(name, value, sub="", n=0, kind="radio"):
