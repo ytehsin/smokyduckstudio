@@ -392,3 +392,12 @@ footer .wa{display:table;margin-top:12px;font-size:clamp(16px,1.6vw,20px);font-w
 .sf{scroll-margin-top:110px}
 .sf legend{margin-bottom:22px}
 .sf legend+.hint{margin-top:-10px}
+/* selected state: black underline instead of the yellow highlight (Yasir, 5 Dec) */
+.sf-opt .t,.sf-word span,.sf .end .d{background-image:linear-gradient(var(--ink),var(--ink));background-position:0 100%;background-repeat:no-repeat}
+.sf-opt .t{background-size:0 3px}
+.sf-opt:hover .t{background-size:100% 1px}
+.sf-opt input:checked~.t{background-size:100% 3px}
+.sf-word span{background-size:0 2px}
+.sf-word:hover span{background-size:0 2px}
+.sf-word input:checked~span{background-size:100% 2px}
+.sf .end .d{background-size:100% 1px}
