@@ -3,7 +3,7 @@ services:
   - type: web
     name: smokyduck-chat
     runtime: python
-    plan: free
+    plan: starter   # Starter (~$7/mo): needed because the free plan blocks SMTP
     region: singapore
     rootDir: chatbot
     buildCommand: pip install -r requirements.txt
@@ -16,9 +16,7 @@ services:
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: MAIL_TRANSPORT
-        value: brevo
-      - key: BREVO_API_KEY
-        sync: false
+        value: smtp
       - key: SMTP_PASSWORD
         sync: false
       - key: LEAD_TO

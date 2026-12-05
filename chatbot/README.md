@@ -18,8 +18,8 @@ Render's **free** plan blocks outgoing email on SMTP ports (25, 465, 587), so Ho
 
 | Option | Cost | What you set |
 |---|---|---|
-| **A. Brevo email API** (recommended) | Free (300 emails/day) | `MAIL_TRANSPORT=brevo`, `BREVO_API_KEY` |
-| **B. Hostinger SMTP** | Render Starter plan, about $7/month | `MAIL_TRANSPORT=smtp`, `SMTP_PASSWORD` |
+| **B. Hostinger SMTP** (chosen, 5 Dec 2026) | Render Starter plan, about $7/month | `MAIL_TRANSPORT=smtp`, `SMTP_PASSWORD` |
+| A. Brevo email API (free alternative) | Free (300 emails/day) | `MAIL_TRANSPORT=brevo`, `BREVO_API_KEY` |
 
 Either way, the email arrives in sales@ looking the same.
 
@@ -31,7 +31,7 @@ Either way, the email arrives in sales@ looking the same.
 2. **API keys → Create key** → name it `smokyduck-chat` → copy it. Keep it private; you'll paste it into Render only.
 3. Optional but smart: **Limits → set a monthly spend limit** (e.g. $10).
 
-## 2. (Option A) Set up Brevo for lead emails
+## 2. (Only if you switch to option A) Set up Brevo for lead emails
 
 1. Sign up free at **brevo.com**.
 2. **Senders, domains & IPs → Senders → Add a sender**: name `smokyDuck website chat`, email `sales@smokyduckstudio.com`. Brevo emails a confirmation link to sales@; open it in Hostinger webmail and click it.
@@ -50,7 +50,7 @@ Either way, the email arrives in sales@ looking the same.
    - **Runtime:** Python 3
    - **Build Command:** `pip install -r requirements.txt`
    - **Start Command:** `gunicorn app:app --workers 1 --threads 8 --timeout 90 --bind 0.0.0.0:$PORT`
-   - **Instance type:** Free (or Starter if you chose option B)
+   - **Instance type:** **Starter** (needed for Hostinger SMTP; also never sleeps)
    - **Health Check Path** (under Advanced): `/health`
 4. Add the environment variables in step 4 below, then **Create Web Service**.
 5. When the deploy finishes, Render shows the address, e.g. `https://smokyduck-chat.onrender.com`. Open `…/health` in a browser; you should see `{"ok": true, …}`.
@@ -64,7 +64,7 @@ Passwords and keys go **only** here, never in the code or on GitHub. Render keep
 | Key | Value |
 |---|---|
 | `ANTHROPIC_API_KEY` | the Claude key from step 1 |
-| `MAIL_TRANSPORT` | `brevo` (option A) or `smtp` (option B) |
+| `MAIL_TRANSPORT` | `smtp` (or `brevo` for option A) |
 | `BREVO_API_KEY` | the Brevo key from step 2 (option A only) |
 | `SMTP_PASSWORD` | the **sales@smokyduckstudio.com mailbox password** (option B only) |
 | `LEAD_TO` | `sales@smokyduckstudio.com` |
