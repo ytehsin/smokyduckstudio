@@ -10,11 +10,10 @@ window.SD_CONFIG = {
   // Example for India: "919812345678"   (no +, no spaces)
   whatsapp: "918866666447",
 
-  // smokyDuck AI chat backend (the Render web service URL, e.g. "https://smokyduck-chat.onrender.com").
-  // Leave empty and the chat uses its built-in FAQ answers only.
+  // Optional free AI endpoint for the chat. Leave empty: the chat answers from its built-in knowledge (free, no server).
   chatApi: "",
 
-  // Where chatbot leads ("Book a demo", "Request a call") are sent.
+  // Where chatbot leads ("Book a demo", "Request a call") are emailed (free, via FormSubmit).
   salesEmail: "sales@smokyduckstudio.com",
 
   // Paste your Google Apps Script "Web app" URL here (see automation/SETUP.md).

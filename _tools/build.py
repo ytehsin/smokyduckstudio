@@ -175,6 +175,16 @@ PAGES["index.html"] = lambda: head("Indian Language Dubbing & Voice-Over Studio 
 <div class="ai-list rv">{"".join(f'<div><h4>{i+1}. {t}</h4><p class="muted">{d}</p></div>' for i,(t,d) in enumerate(AI_SERVICES))}</div>
 </div></section>
 
+
+<section class="sec light demo-sec" id="book-a-demo"><div class="wrap">
+<p class="label rv" style="color:#5f5f5a">( Book a demo )</p><h2 class="big rv">Book a demo.</h2>
+<p class="rv" style="font-size:clamp(18px,1.8vw,22px);font-weight:300;color:var(--grey-2);max-width:640px;margin:20px 0 0">Hear your content in another Indian language before you commit. Reach us the way that suits you, and we'll set up a demo, with a free 30-second test on your own clip.</p>
+<div class="rows rv">
+<a class="row" href="https://wa.me/918866666447?text=Hi%20smokyDuck%20-%20I%27d%20like%20to%20book%20a%20demo" target="_blank" rel="noopener"><span class="n">01</span><div><h3>WhatsApp us <span class="arrow">→</span></h3><p>+91 88666 66447. The fastest way to reach the team.</p></div></a>
+<a class="row" href="mailto:sales@smokyduckstudio.com?subject=Book%20a%20demo"><span class="n">02</span><div><h3>Email us <span class="arrow">→</span></h3><p>sales@smokyduckstudio.com. Send your script or video link.</p></div></a>
+<a class="row" href="#book-a-demo" data-chat="demo"><span class="n">03</span><div><h3>Book via our chatbot <span class="arrow">→</span></h3><p>Tell smokyDuck a few details and we'll get back to you. Quack!</p></div></a>
+</div>
+</div></section>
 """ + FOOT
 
 PAGES["about.html"] = lambda: head("About SmokyDuck Studio | Indian Language Localisation",
@@ -307,7 +317,7 @@ PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio", "How Sm
 <p>SmokyDuck Studio (Golden Throat Voice Studios) runs smokyduckstudio.com. Questions about your data: hello@smokyduckstudio.com.</p>
 <p><strong>What we collect.</strong> What you send through our contact or careers forms, the website chat, email or WhatsApp (your name, email, company and project details, or your application), and the files you share for a project. If you allow it, Google Analytics records anonymous page visits.</p>
 <p><strong>Why.</strong> To reply to you, quote, deliver and invoice work. We don't sell your data or add you to mailing lists.</p>
-<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets), GitHub Pages (hosting), Anthropic's Claude AI (answering website chat questions), Render (hosting the chat service) and FormSubmit (delivering careers applications by email) to run the business.</p>
+<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets), GitHub Pages (hosting), FormSubmit (delivering careers applications and website chat requests by email) to run the business.</p>
 <p><strong>Voice artists.</strong> We never publish, share or clone an artist's voice without their written consent.</p>
 <p><strong>Your rights.</strong> You can ask us to show, correct or delete your data at any time, under India's DPDP Act 2023, the UK GDPR or the EU GDPR. We reply within 30 days.</p>
 <p><strong>Cookies.</strong> The site works without cookies. Analytics cookies are set only if you choose “Allow”.</p>

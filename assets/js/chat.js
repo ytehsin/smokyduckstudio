@@ -1,8 +1,10 @@
-/* smokyDuck chat — AI assistant + lead capture.
-   - Talks to the smokyDuck backend (Claude) at SD_CONFIG.chatApi.
-   - If the backend is not set or can't be reached, it falls back to the
-     built-in FAQ answers below, so the chat never goes dead.
-   - "Book a demo" / "Request a call" open a short form; leads go to sales@.
+/* smokyDuck chat — free, runs entirely in the browser.
+   - Answers from the built-in knowledge below (no paid AI, no server).
+   - Doesn't understand? It offers a human: WhatsApp or email.
+   - "Book a demo" / "Request a call" open a short form. Leads go to sales@
+     through FormSubmit (free) and are copied to the CRM sheet (formEndpoint).
+   - Optional: if SD_CONFIG.chatApi is set to a free AI endpoint later, it is
+     asked first and these answers become the fallback.
    - Any element with data-chat="demo|call|email|whatsapp|open" opens the chat. */
 (function () {
   "use strict";
@@ -10,65 +12,108 @@
   var API = (C.chatApi || "").replace(/\/+$/, "");
   var WA = C.whatsapp || "918866666447";
   var SALES = C.salesEmail || "sales@smokyduckstudio.com";
-  var DEMO = !!C.chatDemo; /* preview only: fakes the backend */
+  var DEMO = !!C.chatDemo; /* preview only: don't really send leads */
   var WA_PREFILL = "Hi smokyDuck - I came from your website chat";
   var SAMPLES = "https://drive.google.com/drive/folders/1brroOrcgjQAq9oTcISWgFzOkKJaJQJRE";
 
-  /* ---------- offline FAQ (used when the AI backend is unavailable) ---------- */
+  /* ---------- knowledge: each topic = keywords + answer (+ buttons) ----------
+     Keep answers short. Never prices, deadlines, artist names or the GST number. */
   var TOPICS = [
-    { k: ["language", "hindi", "tamil", "telugu", "bengali", "marathi", "gujarati", "urdu", "kannada", "malayalam", "odia", "punjabi", "assamese", "english", "bhasha"],
-      a: "We work in all Indian languages, including Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi and Assamese, plus English. Which language pair do you need?" },
-    { k: ["price", "pricing", "cost", "rate", "charge", "quote", "budget", "how much", "fees"],
-      a: "Voice-over and dubbing are priced per finished minute, translation per word. Every project is quoted on its own. Share a few details and our team will send you a quote.", act: ["demo", "email"] },
-    { k: ["job", "career", "hiring", "vacancy", "work for you", "freelance", "audition", "i am a voice", "i'm a voice", "i am a translator"],
-      a: "Lovely to hear! We work with voice artists, dubbing artists, translators, subtitlers and sound engineers. Apply with your languages and a demo link on our Careers page.", act: ["careers"] },
-    { k: ["portfolio", "sample", "example", "your work", "previous work", "show me", "past work", "reel"],
-      a: "Our sample library has more voices and styles than the website shows. Want a free 30-second test on your own clip?", act: ["samples", "demo"] },
-    { k: ["free", "test", "trial", "try"],
-      a: "Yes, you can try us first. Send a clip of up to 30 seconds and we'll dub it into the language you need, free. One free test per company.", act: ["demo"] },
-    { k: ["hybrid", "ai + human", "ai and human", "human review", "post-edit", "post edit"],
-      a: "Our Hybrid Studio gives you AI speed with a human safety net: AI does the first pass, then native linguists and voice directors check and polish every line. It's quoted separately." },
-    { k: ["urgent", "rush", "fast", "deadline", "turnaround", "tat", "asap", "quick"],
-      a: "We're built for urgent jobs. Tell us your deadline and we'll confirm a delivery time in the quote. For the fastest reply, message us on WhatsApp.", act: ["whatsapp"] },
-    { k: ["nda", "confidential", "secure", "security", "privacy"], a: "Yes, we sign an NDA before you share any files." },
-    { k: ["translat", "document", "website", "app "], a: "Yes, translation is a service on its own: documents, websites, apps, courses and marketing in any Indian language." },
-    { k: ["subtitl", "caption", "srt", "transcri"], a: "We make accurate, well-timed subtitles in any Indian language, as SRT or VTT files or burned into the video, plus transcripts." },
-    { k: ["dub", "lip", "sync", "film", "series", "animation", "youtube"], a: "We dub films, series, animation, YouTube videos and ads into Indian languages with real voice artists, synced to picture.", act: ["demo"] },
-    { k: ["voice over", "voiceover", "voice-over", "narration", "ivr", "commercial"], a: "We record voice-overs with real voice artists in every Indian language, for commercials, e-learning, explainers, IVR and corporate films." },
-    { k: ["where", "location", "studio", "agra", "delhi", "mumbai", "office"], a: "We have recording studios in Agra, Delhi and Mumbai, and translators around the globe." },
-    { k: ["service", "what do you do", "offer"], a: "Our Human Studio does voice-over, dubbing, translation, subtitling and accessibility (SDH and audio description). Hybrid Studio pairs AI with human review, and AI Studio does AI dubbing, AI video and AI-assisted translation." }
+    { k: ["book", "demo", "schedule", "meeting", "appointment", "consultation"],
+      a: "Happy to set that up! Pick one:", act: ["demo", "call", "whatsapp"] },
+    { k: ["career", "job", "hiring", "vacancy", "work for you", "work with you", "freelance", "audition", "internship", "intern", "i am a voice", "i'm a voice", "voice artist here", "i am a translator", "apply", "naukri"],
+      a: "Lovely! We work with voice artists, translators, subtitlers and sound engineers. Apply on our Careers page with your languages and a demo link.", act: ["careers"] },
+    { k: ["price", "pricing", "cost", "rate", "rates", "charge", "quote", "quotation", "budget", "how much", "fees", "kitna", "paisa", "per minute", "per word", "cheap", "discount", "estimate"],
+      a: "Every project is quoted on its own. Voice-over and dubbing are priced per finished minute, translation per word. Share a few details and our team will send a quote.", act: ["demo", "whatsapp"] },
+    { k: ["urgent", "rush", "deadline", "turnaround", "tat", "asap", "how long", "how fast", "how soon", "delivery time", "kab tak", "time does it take"],
+      a: "We're built for urgent work. Tell us your deadline and the team will confirm a delivery time with the quote.", act: ["whatsapp", "demo"] },
+    { k: ["free test", "free trial", "trial", "test dub", "try you", "try first", "sample dub", "free sample", "free"],
+      a: "Yes! Send a clip of up to 30 seconds and we'll dub it into your language, free. One free test per company.", act: ["demo"] },
+    { k: ["sample", "portfolio", "example", "your work", "previous work", "past work", "showreel", "reel", "show me", "listen", "demo reel"],
+      a: "Our sample library has more voices and styles than the website. Want a free 30-second test on your own clip too?", act: ["samples", "demo"] },
+    { k: ["hybrid", "ai + human", "ai and human", "human review", "post-edit", "post edit", "mix of ai"],
+      a: "Hybrid Studio: AI does the first pass, then native linguists and voice directors check and polish every line. Great for e-learning, explainers and big libraries. Quoted separately." },
+    { k: ["ai dub", "ai voice", "artificial", "clone", "cloning", "synthetic", "machine", "text to speech", "tts", "ai video", "ai studio", "ai translation", " ai "],
+      a: "Three ways to work: Human (real artists), Hybrid (AI first pass, human-checked) and AI (fully automated, fastest). Each is labelled and quoted separately, and we never use AI without telling you." },
+    { k: ["who are the artists", "who is your", "who is the", "your voice artist", "your artists", "artist name", "which artist", "who will voice", "who is the voice", "voice name", "male voice", "female voice", "kid voice", "child voice", "casting", "gender"],
+      a: "We cast from native male, female and character voices for each language. Tell us the style you need and we'll share matching samples.", act: ["samples", "demo"] },
+    { k: ["real voice", "human voice", "real people", "real person", "actor", "voice artist", "are you human", "real human"],
+      a: "Our voice-over and dubbing use real human voice artists. AI voices are a separate option you choose." },
+    { k: ["nda", "confidential", "secure", "security", "privacy", "data safe", "leak"],
+      a: "Yes, we sign an NDA before you share any files." },
+    { k: ["own", "rights", "copyright", "usage", "license", "licence", "buyout"],
+      a: "You own the recordings once paid, for the usage agreed in the quote. We never clone or reuse a voice without the artist's written consent." },
+    { k: ["client", "brands", "worked with", "who have you", "customers", "references", "trusted"],
+      a: "We've worked with Truecaller, Cleartrip, Remitly and Decathlon, and YouTube creators like Yes Theory and Dantic. 50M+ views on videos we've dubbed." },
+    { k: ["gst", "tax number", "pan", "registration number", "invoice", "billing", "payment", "pay "],
+      a: "Quotes and invoices come from Golden Throat Voice Studios, our parent studio. Registration details are on our Legal page. For billing questions, email our team.", act: ["email"] },
+    { k: ["e-learning", "elearning", "course", "lms", "training", "module", "scorm", "education"],
+      a: "Yes, e-learning is a core service: translated course content, quizzes and on-screen text, plus voice-over and subtitles, in any Indian language." },
+    { k: ["sdh", "deaf", "hard of hearing", "audio description", "blind", "accessib", "low vision"],
+      a: "Yes. We make SDH subtitles (with speaker IDs and sound cues) and audio description for blind and low-vision viewers, in English and Indian languages." },
+    { k: ["subtitl", "caption", "srt", "vtt", "transcri", "closed caption"],
+      a: "We make accurate, well-timed subtitles in any Indian language, as SRT or VTT files or burned in, plus transcripts." },
+    { k: ["translat", "document", "website", "app ", "localis", "localiz", "transcreat", "marketing copy"],
+      a: "Translation is a service on its own: documents, websites, apps, courses and marketing, between English and all Indian languages, by native linguists." },
+    { k: ["dub", "lip", "sync", "film", "movie", "series", "ott", "animation", "cartoon", "youtube", "web series"],
+      a: "We dub films, series, animation, YouTube videos and ads into Indian languages with native voice actors, synced to picture.", act: ["demo"] },
+    { k: ["voice over", "voiceover", "voice-over", "vo ", "narration", "ivr", "commercial", "advert", " ad ", "ads", "explainer", "corporate film", "announcement"],
+      a: "We record voice-overs with real voice artists in every Indian language: ads, e-learning, explainers, documentaries, IVR and corporate films.", act: ["samples"] },
+    { k: ["format", "wav", "mp3", "mp4", "file type", "deliverable", "stems", "m&e", "loudness"],
+      a: "We deliver broadcast-ready audio and video in the formats you need (WAV, MP3, MP4, stems, SRT/VTT and more). Tell us your specs and we'll match them." },
+    { k: ["how does it work", "process", "steps", "how do i start", "get started", "how to start", "procedure"],
+      a: "Simple: share your script or video, we quote, cast and translate, record and mix, then deliver for your review. Want to start with a free 30-second test?", act: ["demo"] },
+    { k: ["where", "location", "studio", "agra", "delhi", "mumbai", "office", "address", "based"],
+      a: "We have recording studios in Agra, Delhi and Mumbai, and translators around the globe." },
+    { k: ["language", "hindi", "tamil", "telugu", "bengali", "bangla", "marathi", "gujarati", "urdu", "kannada", "malayalam", "odia", "oriya", "punjabi", "assamese", "english", "bhojpuri", "konkani", "sanskrit", "nepali", "sindhi", "maithili", "bhasha", "regional"],
+      a: "We work in all Indian languages, including Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi and Assamese, plus English. Which pair do you need?" },
+    { k: ["service", "what do you do", "what you do", "offer", "about you", "who are you", "smokyduck"],
+      a: "We're an Indian-language dubbing and localisation studio: voice-over, dubbing, translation, subtitling and accessibility, plus Hybrid and AI options. What's your project?" },
+    { k: ["thank", "thanks", "great", "awesome", "cool", "ok ", "okay ", "shukriya", "dhanyavad"],
+      a: "Quack! Anytime. Anything else I can help with?" },
+    { k: ["bye", "goodbye", "see you"], a: "Waddle back anytime. Quack!" }
   ];
-  function offline(raw) {
-    var t = " " + raw.toLowerCase() + " ";
-    if (/\b(person|someone|agent|call me|phone|speak to|talk to)\b/.test(t)) return { a: "Of course. Pick how you'd like to reach our team:", act: ["call", "whatsapp", "email"] };
-    if (/^(hi|hello|hey|namaste|hii+|good (morning|afternoon|evening))\b/i.test(raw.trim())) return { a: "Quack! Ask me about languages, services, samples or our free 30-second test." };
-    for (var i = 0; i < TOPICS.length; i++) for (var j = 0; j < TOPICS[i].k.length; j++) if (t.indexOf(TOPICS[i].k[j]) > -1) return TOPICS[i];
-    return { a: "I'm not sure about that one, but our team can help.", act: ["whatsapp", "email"] };
+  var HUMAN = /\b(human|person|someone|agent|representative|call me|phone|speak to|talk to|contact|baat)\b/;
+  var GREET = /^(hi+|hello|hey|hola|namaste|namaskar|salaam|good (morning|afternoon|evening)|yo)\b/i;
+  var NOT_SURE = { a: "Hmm, I'm not sure about that one. Let me connect you with a human:", act: ["whatsapp", "email"] };
+
+  /* intents that win even if other words match (job seekers, tax numbers) */
+  var FIRST = [{ re: /\b(jobs?|career|careers|hiring|vacanc|audition|internship|apply)/, i: 1 }, { re: /\b(gst|pan number|tax number)\b/, i: 0 }];
+  FIRST[1].i = TOPICS.map(function (x) { return x.k[0]; }).indexOf("gst");
+  FIRST[0].i = TOPICS.map(function (x) { return x.k[0]; }).indexOf("career");
+  function norm(s) { return " " + s.toLowerCase().replace(/[^\w\s+&'-]/g, " ").replace(/\s+/g, " ") + " "; }
+  function answer(raw) {
+    var t = norm(raw);
+    if (HUMAN.test(t) && !/human (voice|studio|review)/.test(t)) return { a: "Of course. Pick how you'd like to reach our team:", act: ["whatsapp", "email", "call"] };
+    if (GREET.test(raw.trim()) && raw.trim().split(/\s+/).length <= 3) return { a: "Quack! What are we making sound local today?" };
+    for (var o = 0; o < FIRST.length; o++) if (FIRST[o].re.test(t)) return TOPICS[FIRST[o].i];
+    var best = null, top = 0;
+    for (var i = 0; i < TOPICS.length; i++) {
+      var score = 0;
+      for (var j = 0; j < TOPICS[i].k.length; j++) if (t.indexOf(TOPICS[i].k[j].charAt(0) === " " ? TOPICS[i].k[j] : " " + TOPICS[i].k[j]) > -1) score += TOPICS[i].k[j].length > 4 ? 2 : 1;
+      if (score > top) { top = score; best = TOPICS[i]; }
+    }
+    return best || NOT_SURE;
   }
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function md(s) { /* tiny, safe formatter: **bold**, line breaks, [label](https://…) */
-    s = esc(s);
-    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    s = s.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|mailto:[^)\s]+)\)/g, function (_, l, u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + l + "</a>"; });
-    return s.split(/\n{2,}/).map(function (p) { return "<p>" + p.replace(/\n/g, "<br>") + "</p>"; }).join("");
-  }
+  function md(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").split(/\n{2,}/).map(function (p) { return "<p>" + p.replace(/\n/g, "<br>") + "</p>"; }).join(""); }
   function waUrl(extra) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(WA_PREFILL + (extra ? " - " + extra : "")); }
-  function mailUrl() { return "mailto:" + SALES + "?subject=" + encodeURIComponent("Project enquiry from the website chat") + "&body=" + encodeURIComponent("Hi smokyDuck team,\n\nProject type:\nLanguage pair:\nLength:\nDeadline:\n\nThanks!"); }
+  function mailUrl() { return "mailto:" + SALES + "?subject=" + encodeURIComponent("Project enquiry from the website chat"); }
 
   var ACTIONS = {
     demo: { label: "Book a demo" },
     call: { label: "Request a call" },
     email: { label: "Email us", href: mailUrl },
     whatsapp: { label: "WhatsApp us", href: function () { return waUrl(); }, ext: true },
-    samples: { label: "Open the sample library", href: function () { return SAMPLES; }, ext: true },
+    samples: { label: "Sample library", href: function () { return SAMPLES; }, ext: true },
     careers: { label: "Careers page", href: function () { return "careers.html"; } }
   };
   function actHtml(list) {
     return '<div class="sdchat-acts">' + list.filter(function (k) { return ACTIONS[k]; }).map(function (k) {
       var a = ACTIONS[k];
-      if (a.href) return '<a class="sdchat-act" data-act="' + k + '" href="' + esc(a.href()) + '"' + (a.ext ? ' target="_blank" rel="noopener"' : "") + ">" + a.label + " <span>→</span></a>";
+      if (a.href) return '<a class="sdchat-act" href="' + esc(a.href()) + '"' + (a.ext ? ' target="_blank" rel="noopener"' : "") + ">" + a.label + " <span>→</span></a>";
       return '<button class="sdchat-act" type="button" data-act="' + k + '">' + a.label + " <span>→</span></button>";
     }).join("") + "</div>";
   }
@@ -80,51 +125,38 @@
   root.innerHTML =
     '<button class="sdchat-btn" type="button" aria-label="Chat with smokyDuck" aria-expanded="false">' + DUCK + "</button>" +
     '<section class="sdchat-panel" role="dialog" aria-label="smokyDuck chat" hidden>' +
-      '<header><span class="sdchat-av">' + DUCK + '</span><div><p class="sdchat-name">smoky<span>D</span>uck.</p><p class="sdchat-sub">AI assistant · our team follows up</p></div>' +
+      '<header><p class="sdchat-name">smoky<span>D</span>uck.</p>' +
+      '<nav class="sdchat-bar" aria-label="Contact options"><button type="button" data-act="demo">Demo</button>' +
+      '<a href="' + esc(mailUrl()) + '">Email</a><a href="' + esc(waUrl()) + '" target="_blank" rel="noopener">WhatsApp</a></nav>' +
       '<button class="sdchat-x" type="button" aria-label="Close chat">×</button></header>' +
-      '<nav class="sdchat-bar" aria-label="Contact options">' +
-        '<button type="button" data-act="demo">Book a demo</button><button type="button" data-act="call">Request a call</button>' +
-        '<a data-act="email" href="' + esc(mailUrl()) + '">Email us</a><a data-act="whatsapp" href="' + esc(waUrl()) + '" target="_blank" rel="noopener">WhatsApp</a>' +
-      "</nav>" +
       '<div class="sdchat-log" aria-live="polite"></div>' +
-      '<form class="sdchat-form"><input type="text" placeholder="Ask about languages, samples, quotes…" aria-label="Your message" maxlength="600" autocomplete="off"><button type="submit" aria-label="Send">Send</button></form>' +
-      '<p class="sdchat-note">AI answers can be imperfect. Our team confirms every quote.</p>' +
+      '<form class="sdchat-form"><input type="text" placeholder="Type a message…" aria-label="Your message" maxlength="400" autocomplete="off"><button type="submit" aria-label="Send">→</button></form>' +
     "</section>";
   document.body.appendChild(root);
 
   var btn = root.querySelector(".sdchat-btn"), panel = root.querySelector(".sdchat-panel"),
       log = root.querySelector(".sdchat-log"), form = root.querySelector(".sdchat-form"), input = form.querySelector("input");
+  var history = [], busy = false;
 
-  var history = []; /* [{role, content}] sent to the backend */
-  var busy = false;
-
-  function scroll() { log.scrollTop = log.scrollHeight; }
   function bubble(who, html) {
     var d = document.createElement("div");
     d.className = "sdchat-msg " + who;
     d.innerHTML = html;
-    log.appendChild(d); scroll();
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
     return d;
   }
   function botSay(text, acts) { return bubble("bot", md(text) + (acts && acts.length ? actHtml(acts) : "")); }
-  function typing() { return bubble("bot sdchat-wait", '<p><span class="sdchat-dots"><i></i><i></i><i></i></span> Hold my smoke…</p>'); }
+  function typing() { return bubble("bot sdchat-wait", '<p><span class="sdchat-dots"><i></i><i></i><i></i></span></p>'); }
 
-  /* the AI can append [[demo]] [[call]] [[email]] [[whatsapp]] [[samples]] [[careers]] to show buttons */
-  function parseActs(text) {
-    var acts = [];
-    text = text.replace(/\[\[(demo|call|email|whatsapp|samples|careers)\]\]/g, function (_, k) { if (acts.indexOf(k) < 0) acts.push(k); return ""; });
-    return { text: text.replace(/[ \t]+\n/g, "\n").trim(), acts: acts };
-  }
-
-  function fakeReply(msg) { /* preview only */
-    var r = offline(msg);
-    return new Promise(function (res) { setTimeout(function () { res({ reply: r.a + (r.act ? " " + r.act.map(function (k) { return "[[" + k + "]]"; }).join(" ") : "") }); }, 900); });
-  }
-  function callApi(path, body) {
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 70000); /* free hosting can take ~1 min to wake */
-    return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { clearTimeout(timer); return r.json().then(function (j) { if (!r.ok) throw j; return j; }); }, function (e) { clearTimeout(timer); throw e; });
+  function viaApi() { /* optional free AI endpoint; replies may carry [[demo]] style button tags */
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ messages: history.slice(-12) }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.reply) throw new Error("no reply");
+        var acts = [];
+        var a = j.reply.replace(/\[\[(demo|call|email|whatsapp|samples|careers)\]\]/g, function (_, k) { if (acts.indexOf(k) < 0) acts.push(k); return ""; }).trim();
+        return { a: a, act: acts };
+      });
   }
 
   function ask(text) {
@@ -134,82 +166,91 @@
     history.push({ role: "user", content: text });
     busy = true;
     var w = typing();
-    var p = DEMO ? fakeReply(text) : API ? callApi("/api/chat", { messages: history.slice(-20), page: location.pathname }) : Promise.reject("offline");
-    p.then(function (j) {
+    var local = answer(text);
+    var p = API ? viaApi().catch(function () { return local; }) : new Promise(function (r) { setTimeout(function () { r(local); }, 600); });
+    p.then(function (r) {
       w.remove();
-      var r = parseActs(j.reply || "");
-      history.push({ role: "assistant", content: j.reply || "" });
-      botSay(r.text || "Quack! Could you say that another way?", r.acts);
-    }).catch(function (e) {
-      w.remove();
-      history.pop();
-      var r = offline(text);
-      if (e && e.error === "rate_limited") r = { a: "I'm getting a lot of questions right now. Our team can pick this up directly:", act: ["whatsapp", "email"] };
+      history.push({ role: "assistant", content: r.a });
       botSay(r.a, r.act);
-    }).then(function () { busy = false; });
+      busy = false;
+    });
   }
 
   /* ---------- lead form (Book a demo / Request a call) ---------- */
-  var TYPES = ["Dubbing", "Voice-over", "Translation", "Subtitling", "Accessibility (SDH / audio description)", "Hybrid (AI + human review)", "AI services", "Free 30-second test", "Not sure yet"];
+  var TYPES = ["Dubbing", "Voice-over", "Translation", "Subtitling", "Accessibility (SDH / AD)", "Hybrid (AI + human)", "AI services", "Free 30-second test", "Not sure yet"];
   function leadForm(kind) {
     var call = kind === "call";
-    bubble("me", "<p>" + (call ? "Request a call" : "Book a demo") + "</p>");
-    botSay(call ? "Quack! Leave your number and a good time, and someone from our team will call you." : "Quack! Tell us a little about the project and we'll set up a demo, usually with a free 30-second test on your own clip.");
+    botSay(call ? "Quack! Leave your number and we'll call you." : "Quack! A few details and we'll set up your demo.");
     var f = document.createElement("form");
     f.className = "sdchat-msg bot sdchat-lead";
     f.innerHTML =
-      '<label>Name<input name="name" required maxlength="80" autocomplete="name"></label>' +
-      '<label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>' +
-      '<label><span>Phone / WhatsApp' + (call ? "" : " <em>(optional)</em>") + '</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"' + (call ? " required" : "") + "></label>" +
-      '<label>Project type<select name="project_type" required><option value="">Choose…</option>' + TYPES.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></label>" +
-      '<label>Language pair<input name="language_pair" required maxlength="80" placeholder="e.g. English → Tamil, Telugu"></label>' +
-      '<label>Length<input name="length" required maxlength="80" placeholder="e.g. 12-min video, 4,000 words"></label>' +
-      (call ? '<label><span>Best time to call <em>(IST)</em></span><input name="preferred_time" maxlength="80" placeholder="e.g. weekdays after 3 pm"></label>' : "") +
+      '<input name="name" required maxlength="80" autocomplete="name" placeholder="Name" aria-label="Name">' +
+      '<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="Email" aria-label="Email">' +
+      '<input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="Phone / WhatsApp' + (call ? "" : " (optional)") + '" aria-label="Phone"' + (call ? " required" : "") + ">" +
+      '<select name="project_type" required aria-label="Project type"><option value="">Project type</option>' + TYPES.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select>" +
+      '<input name="language_pair" required maxlength="80" placeholder="Languages, e.g. English → Tamil" aria-label="Language pair">' +
+      '<input name="length" required maxlength="80" placeholder="Length, e.g. 10 min / 4,000 words" aria-label="Length">' +
+      (call ? '<input name="preferred_time" maxlength="80" placeholder="Best time to call (IST)" aria-label="Best time to call">' : "") +
       '<input name="website_hp" tabindex="-1" autocomplete="off" class="sdchat-hp" aria-hidden="true">' +
-      '<button type="submit">' + (call ? "Request my call" : "Book my demo") + " →</button>" +
-      '<p class="sdchat-fine">Sent to our sales team only. See <a href="legal.html">Privacy</a>.</p>';
-    log.appendChild(f); scroll();
-    var first = f.querySelector("input"); setTimeout(function () { first.focus(); }, 60);
+      '<button type="submit">' + (call ? "Request call" : "Book demo") + " →</button>";
+    log.appendChild(f); log.scrollTop = log.scrollHeight;
+    setTimeout(function () { f.querySelector("input").focus(); }, 60);
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!f.checkValidity()) { f.reportValidity(); return; }
-      var data = { request_type: call ? "Request a call" : "Book a demo" };
-      new FormData(f).forEach(function (v, k) { data[k] = String(v).trim(); });
-      if (data.website_hp) return; /* bot */
-      delete data.website_hp;
-      data.page = location.pathname;
-      data.transcript = history.slice(-12);
+      var d = {};
+      new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
+      if (d.website_hp) return;
+      delete d.website_hp;
       var b = f.querySelector("button"); b.disabled = true; b.textContent = "Waddling it over…";
-      var p = DEMO ? new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 900); }) : API ? callApi("/api/lead", data) : Promise.reject("offline");
-      p.then(function () { leadDone(f, data); })
-       .catch(function () { b.disabled = false; b.textContent = call ? "Request my call →" : "Book my demo →"; leadFail(data); });
+      sendLead(call ? "Request a call" : "Book a demo", d)
+        .then(function () { leadDone(f, d); })
+        .catch(function () { b.disabled = false; b.textContent = call ? "Request call →" : "Book demo →"; leadFail(call ? "Request a call" : "Book a demo", d); });
     });
   }
-  function leadDone(f, data) {
-    if (f) f.classList.add("is-sent"), f.querySelectorAll("input,select,button").forEach(function (x) { x.disabled = true; });
-    var who = data && data.name ? ", " + data.name.split(" ")[0] : "";
-    history.push({ role: "assistant", content: "(Lead details sent to the sales team.)" });
-    botSay("Done" + who + "! Your details are with our sales team at **" + SALES + "**, and a person will get back to you soon, usually the same working day. Want a faster reply? Message us on WhatsApp.", ["whatsapp"]);
+  function sendLead(type, d) {
+    if (DEMO) return new Promise(function (r) { setTimeout(r, 700); });
+    var chat = history.slice(-10).map(function (m) { return (m.role === "user" ? "Visitor: " : "smokyDuck: ") + m.content; }).join("\n");
+    var mail = {
+      _subject: "[Website chat] " + type + ": " + d.name + " (" + d.project_type + ")",
+      _template: "table", _captcha: "false", _replyto: d.email,
+      Request: type, Name: d.name, Email: d.email, "Phone / WhatsApp": d.phone || "-", "Project type": d.project_type,
+      "Language pair": d.language_pair, Length: d.length, "Best time to call (IST)": d.preferred_time || "-",
+      Page: location.pathname, "Chat before the form": chat || "-"
+    };
+    /* copy to the CRM sheet (same free Google Apps Script the contact form uses); never blocks the email */
+    if (C.formEndpoint) {
+      try {
+        fetch(C.formEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ formType: "Chatbot – " + type, name: d.name, email: d.email, phone: d.phone, services: d.project_type,
+            message: "Languages: " + d.language_pair + " | Length: " + d.length + (d.preferred_time ? " | Call time: " + d.preferred_time : ""),
+            page: location.pathname, submittedAt: new Date().toISOString() }) }).catch(function () {});
+      } catch (e) {}
+    }
+    return fetch("https://formsubmit.co/ajax/" + SALES, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mail) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (j && (j.success === false || j.success === "false")) throw new Error("not sent"); if (window.gtag) gtag("event", "generate_lead", { form_type: "chat_" + type }); });
   }
-  function leadFail(data) {
-    var body = Object.keys(data).filter(function (k) { return k !== "transcript"; }).map(function (k) { return k.replace(/_/g, " ") + ": " + data[k]; }).join("\n");
-    var href = "mailto:" + SALES + "?subject=" + encodeURIComponent(data.request_type + " — " + data.name) + "&body=" + encodeURIComponent(body);
-    bubble("bot", "<p>Hmm, that didn't go through. You can send the same details by email or WhatsApp:</p>" +
-      '<div class="sdchat-acts"><a class="sdchat-act" href="' + esc(href) + '">Email these details <span>→</span></a><a class="sdchat-act" href="' + esc(waUrl(data.request_type)) + '" target="_blank" rel="noopener">WhatsApp us <span>→</span></a></div>');
+  function leadDone(f, d) {
+    f.classList.add("is-sent");
+    f.querySelectorAll("input,select,button").forEach(function (x) { x.disabled = true; });
+    history.push({ role: "assistant", content: "(Lead sent to sales.)" });
+    botSay("Done, " + d.name.split(" ")[0] + "! Our team will get back to you soon. Faster? WhatsApp us.", ["whatsapp"]);
+  }
+  function leadFail(type, d) {
+    var body = ["Request: " + type, "Name: " + d.name, "Email: " + d.email, "Phone: " + (d.phone || "-"), "Project: " + d.project_type, "Languages: " + d.language_pair, "Length: " + d.length].join("\n");
+    bubble("bot", "<p>That didn't go through. Send it by email or WhatsApp instead:</p>" +
+      '<div class="sdchat-acts"><a class="sdchat-act" href="mailto:' + esc(SALES) + "?subject=" + encodeURIComponent(type + " — " + d.name) + "&body=" + encodeURIComponent(body) + '">Email us <span>→</span></a>' +
+      '<a class="sdchat-act" href="' + esc(waUrl(type)) + '" target="_blank" rel="noopener">WhatsApp us <span>→</span></a></div>');
   }
 
   /* ---------- open / close ---------- */
   var started = false;
-  function greet() {
-    started = true;
-    botSay("Quack! I'm **smokyDuck**. What are we making sound local today?\n\nAsk me anything about dubbing, voice-over, translation or subtitles, or pick an option:", ["demo", "call", "email", "whatsapp"]);
-    if (API && !DEMO) fetch(API + "/health").catch(function () {}); /* wake the server early */
-  }
   function open(on, kind) {
     panel.hidden = !on;
     btn.setAttribute("aria-expanded", on ? "true" : "false");
     root.classList.toggle("is-open", on);
-    if (on && !started) greet();
+    if (on && !started) { started = true; if (!kind) botSay("Quack! What are we making sound local today?"); }
     if (on && kind) run(kind);
     else if (on) setTimeout(function () { input.focus(); }, 50);
   }
@@ -225,9 +266,8 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); input.value = ""; });
   root.addEventListener("click", function (e) {
     var t = e.target.closest("button[data-act]");
-    if (t && (t.dataset.act === "demo" || t.dataset.act === "call")) { e.preventDefault(); leadForm(t.dataset.act); }
+    if (t) { e.preventDefault(); leadForm(t.getAttribute("data-act")); }
   });
-  /* page-wide hooks, e.g. the homepage "Book a demo" button */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-chat]");
     if (!t || root.contains(t)) return;

@@ -2,7 +2,7 @@
 ErrorDocument 404 /404.html
 Options -Indexes
 # keep internal notes/tools private
-RedirectMatch 404 ^/(_tools|_guides|chatbot)(/|$)
+RedirectMatch 404 ^/(_tools|_guides)(/|$)
 # https: turn on 'Force HTTPS' in hPanel after the free SSL is installed
 <IfModule mod_expires.c>
 ExpiresActive On
