@@ -126,8 +126,6 @@
     '<button class="sdchat-btn" type="button" aria-label="Chat with smokyDuck" aria-expanded="false">' + DUCK + "</button>" +
     '<section class="sdchat-panel" role="dialog" aria-label="smokyDuck chat" hidden>' +
       '<header><p class="sdchat-name">smoky<span>D</span>uck.</p>' +
-      '<nav class="sdchat-bar" aria-label="Contact options"><button type="button" data-act="demo">Demo</button>' +
-      '<a href="' + esc(mailUrl()) + '">Email</a><a href="' + esc(waUrl()) + '" target="_blank" rel="noopener">WhatsApp</a></nav>' +
       '<button class="sdchat-x" type="button" aria-label="Close chat">×</button></header>' +
       '<div class="sdchat-log" aria-live="polite"></div>' +
       '<form class="sdchat-form"><input type="text" placeholder="Type a message…" aria-label="Your message" maxlength="400" autocomplete="off"><button type="submit" aria-label="Send">→</button></form>' +

@@ -133,7 +133,6 @@ PAGES["index.html"] = lambda: head("Indian Language Dubbing & Voice-Over Studio 
 <header class="hero"><div class="glow" aria-hidden="true"></div>
 <h1 class="rv"><span class="wm">smoky<span class="d">D</span>uck.</span><span class="tagline h1tag">Indian-Language Dubbing &amp; Localisation Studio</span></h1>
 <p class="tagline2 rv"><span>Global Voices.</span> <span>Human Craft.</span> <span>AI Speed.</span></p>
-<button class="hero-cta rv" type="button" data-chat="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.2" cy="8" r="4.6" fill="#facc15"/><path d="M15.7 6.1h3.6a3.6 3.6 0 0 1-3.6 3.6z" fill="#f97316"/><path d="M3.2 12.8h11.6a3.6 3.6 0 0 1 0 7.2H6.8a3.6 3.6 0 0 1-3.6-3.6z" fill="#facc15"/></svg><span>Book a demo using our chatbot — <em>Quack!</em></span></button>
 <p class="scroll" aria-hidden="true">Scroll to explore</p></header>
 
 <section class="sec"><div class="wrap statement">
