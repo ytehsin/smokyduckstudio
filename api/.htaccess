@@ -1,0 +1,5 @@
+# Only submit.php may be called from the web
+<FilesMatch "^(?!submit\.php$).*">
+  Require all denied
+</FilesMatch>
+Options -Indexes

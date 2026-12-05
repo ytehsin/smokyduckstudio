@@ -65,7 +65,7 @@ FOOT = """</main>
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
 <script src="assets/js/config.js?v=15"></script>
 <script src="assets/js/site.js?v=15" defer></script><script src="assets/js/chat.js?v=15" defer></script>
-<script src="assets/js/data.js?v=15" defer></script>
+<script src="assets/js/data.js?v=15" defer></script><script src="assets/js/steps.js?v=15" defer></script>
 </body>
 </html>
 """
@@ -279,7 +279,75 @@ PAGES["contact.html"] = lambda: head("Contact & Free Test Dub | SmokyDuck Studio
 """ + FOOT
 
 
-ROLES = ["Voice artist (voice-over)", "Dubbing artist", "Translator / linguist", "Subtitler", "Sound engineer / mixer", "Something else"]
+SKILLS = [("Translation", "Scripts, subtitles, documents"), ("Subtitling", "Timing, SDH, captions"), ("Voice-over", "Ads, e-learning, narration"), ("Dubbing", "Films, series, animation, YouTube"), ("Sound & mixing", "Recording, editing, mix")]
+CAREER_LANGS = ["Hindi", "English", "Bengali", "Marathi", "Telugu", "Tamil", "Gujarati", "Urdu", "Kannada", "Malayalam", "Odia", "Punjabi", "Assamese", "Bhojpuri", "Maithili", "Konkani", "Sindhi", "Nepali", "Kashmiri", "Manipuri", "Sanskrit"]
+
+def opt(name, value, sub="", n=0, kind="radio"):
+    s = f'<span class="s">{sub}</span>' if sub else ""
+    return f'<label class="sf-opt"><input type="{kind}" name="{name}" value="{E(value)}"><span class="n">{n:02d}</span><span class="t">{E(value)}</span>{s}</label>'
+
+def careers_form(demo=False):
+    return f"""<form class="form sf" data-steps data-endpoint="api/submit.php" data-fallback="hello@smokyduckstudio.com"{" data-demo" if demo else ""} enctype="multipart/form-data" novalidate>
+<input type="hidden" name="formType" value="Career application"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
+<div class="sf-top"><p class="label">( Apply )</p><span class="sf-count" aria-live="polite"></span></div>
+<div class="sf-bar" aria-hidden="true"><i></i></div>
+
+<fieldset class="step" data-auto><legend>Want to join the flock?</legend>
+<p class="hint">Freelance, project by project. It takes about two minutes.</p>
+<div class="sf-opts" data-need="joinAs">{opt("joinAs", "Yes, I want to join", "As a freelancer", 1)}{opt("joinAs", "We're a studio or team", "Agencies, dubbing houses", 2)}
+<a class="sf-opt link" href="mailto:hello@smokyduckstudio.com"><span class="n">03</span><span class="t">I just have a question</span><span class="s">Email us →</span></a></div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>What can you do?</legend>
+<p class="hint">Choose as many as you like.</p>
+<div class="sf-opts" data-need="skills[]" data-msg="Pick at least one.">{"".join(opt("skills[]", s, sub, i + 1, "checkbox") for i, (s, sub) in enumerate(SKILLS))}</div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Which languages?</legend>
+<p class="hint">Tap every language you work in. Put your first language first in the box below if you like.</p>
+<div class="sf-words" data-need="languages[]" data-msg="Pick at least one language, or type it below.">{"".join(f'<label class="sf-word"><input type="checkbox" name="languages[]" value="{l}"><span>{l}</span></label>' for l in CAREER_LANGS)}</div>
+<div class="fields"><div><label for="k-lang2">Another language, or a note</label><input id="k-lang2" name="languages[]" placeholder="e.g. Tulu, Haryanvi · native Bengali"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-auto data-if="skills[]:Voice-over|Dubbing"><legend>Where do you record?</legend>
+<p class="hint">For voice-over and dubbing.</p>
+<div class="sf-opts" data-need="studio">{opt("studio", "My own home studio", "Treated room, good mic", 1)}{opt("studio", "At a studio near me", "", 2)}{opt("studio", "Not set up yet", "We can help", 3)}</div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-auto><legend>How long have you been doing this?</legend>
+<div class="sf-opts" data-need="experience">{opt("experience", "Just starting", "Under a year", 1)}{opt("experience", "1 to 3 years", "", 2)}{opt("experience", "3 to 7 years", "", 3)}{opt("experience", "7+ years", "", 4)}</div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>When can you take work?</legend>
+<div class="sf-opts" data-need="availability" data-msg="Pick how much time you have.">{opt("availability", "Full time", "Most weekdays", 1)}{opt("availability", "Part time", "A few hours a day", 2)}{opt("availability", "Evenings and weekends", "", 3)}</div>
+<div class="fields"><div><label for="k-from">Available from</label><input id="k-from" name="availableFrom" type="date"></div>
+<div><label for="k-away">Dates you're away (optional)</label><input id="k-away" name="unavailable" placeholder="e.g. 20–28 Dec"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-either="demoLink,resume" data-either-msg="Add a link to your samples, or upload your resume."><legend>Show us your work.</legend>
+<p class="hint">A link to your demo or samples, your resume, or both.</p>
+<div class="fields"><div><label for="k-demo">Link to your demo or samples</label><input id="k-demo" name="demoLink" type="url" placeholder="Google Drive, SoundCloud, YouTube or website" data-msg="Please paste a full link, starting with https://"></div>
+<div><label for="k-cv">Resume (PDF or Word, up to 5 MB)</label><input id="k-cv" class="file" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf"></div>
+<div><label for="k-msg">Anything else?</label><textarea id="k-msg" name="message" placeholder="Voice range and style, software, past projects, rates…"></textarea></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Last thing: who are you?</legend>
+<div class="fields">
+<div data-if="joinAs:We're a studio or team"><label for="k-co">Studio or company name</label><input id="k-co" name="company" autocomplete="organization"></div>
+<div><label for="k-name">Your name *</label><input id="k-name" name="name" autocomplete="name" required data-msg="Please tell us your name."></div>
+<div class="f2"><div><label for="k-email">Email *</label><input id="k-email" name="email" type="email" autocomplete="email" required data-msg="Please add an email we can reply to."></div>
+<div><label for="k-phone">Phone / WhatsApp</label><input id="k-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+<div><label for="k-city">City</label><input id="k-city" name="city" autocomplete="address-level2"></div>
+<label class="check"><input type="checkbox" name="consent" value="yes" required data-msg="Please tick the box so we can keep your details."><span>I agree SmokyDuck Studio may keep these details to consider me for projects (<a href="legal.html">privacy</a>).</span></label></div>
+<div class="sf-act"><button class="btn" type="submit" data-label="Send application">Send application</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step end" data-end><legend>Thank you<span data-who></span>. <em>You're in the flock.</em></legend>
+<p>Your application is with us. We'll get in touch when a project fits your <span class="d">voice</span> or languages.</p>
+<p><a class="u" href="work.html">Hear our work →</a></p></fieldset>
+
+<div class="sf-foot"><button class="sf-back" type="button" hidden>← Back</button><span></span></div>
+</form>"""
+
 PAGES["careers.html"] = lambda: head("Careers: Voice Artists & Linguists | SmokyDuck",
     "Join SmokyDuck Studio's roster: voice artists, dubbing artists, translators, subtitlers and sound engineers in every Indian language.", "careers.html") + nav("") + \
     pagehead("Careers", "Join the <em>flock.</em>", "We're always looking for great voices and native linguists in every Indian language.") + f"""
@@ -288,21 +356,7 @@ PAGES["careers.html"] = lambda: head("Careers: Voice Artists & Linguists | Smoky
 <ul class="roles">{"".join(f"<li>{r}</li>" for r in ["Voice artists", "Dubbing artists", "Translators and linguists", "Subtitlers", "Sound engineers"])}</ul>
 <p class="muted" style="font-size:17px;font-weight:300;max-width:380px">Freelance, project by project, in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi, Assamese and every other Indian language. Share a link to your demo or samples, and we'll get in touch when a project fits your voice or languages.</p>
 <p class="muted" style="font-size:15px;max-width:380px">We never publish, share or clone your voice without your written consent.</p></div>
-<form class="form rv" data-sd-form data-mailto="hello@smokyduckstudio.com" novalidate>
-<input type="hidden" name="formType" value="Career application"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
-<div class="f2"><div><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="name" required></div>
-<div><label for="k-email">Email *</label><input id="k-email" name="email" type="email" autocomplete="email" required></div></div>
-<div class="f2"><div><label for="k-phone">Phone / WhatsApp</label><input id="k-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div><label for="k-city">City</label><input id="k-city" name="city" autocomplete="address-level2"></div></div>
-<div class="f2"><div><label for="k-role">I'm applying as *</label><select id="k-role" name="role" required>{"".join(f"<option>{r}</option>" for r in ROLES)}</select></div>
-<div><label for="k-exp">Years of experience</label><input id="k-exp" name="experience" inputmode="numeric" placeholder="e.g. 3"></div></div>
-<div><label for="k-lang">Languages *</label><input id="k-lang" name="languages" required placeholder="e.g. Hindi (native), English, Bhojpuri"></div>
-<div><label for="k-demo">Link to your demo or samples *</label><input id="k-demo" name="demoLink" type="url" required placeholder="Google Drive, SoundCloud, YouTube or website link"></div>
-<div><label for="k-msg">Anything else?</label><textarea id="k-msg" name="message" placeholder="Voice range and style, home studio setup, software, past projects…"></textarea></div>
-<label class="check"><input type="checkbox" name="consent" value="yes" required><span>I agree SmokyDuck Studio may keep these details to consider me for projects (<a href="legal.html">privacy</a>).</span></label>
-<div class="status" role="status" aria-live="polite"></div>
-<div><button class="btn" type="submit">Send application</button></div>
-</form></div></section>
+{careers_form()}</div></section>
 """ + FOOT
 
 PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio", "How SmokyDuck Studio handles your data, and the terms for our services.", "legal.html") + nav("") + \
@@ -316,7 +370,7 @@ PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio", "How Sm
 <p>SmokyDuck Studio (Golden Throat Voice Studios) runs smokyduckstudio.com. Questions about your data: hello@smokyduckstudio.com.</p>
 <p><strong>What we collect.</strong> What you send through our contact or careers forms, the website chat, email or WhatsApp (your name, email, company and project details, or your application), and the files you share for a project. If you allow it, Google Analytics records anonymous page visits.</p>
 <p><strong>Why.</strong> To reply to you, quote, deliver and invoice work. We don't sell your data or add you to mailing lists.</p>
-<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets), GitHub Pages (hosting), FormSubmit (delivering careers applications and website chat requests by email) to run the business.</p>
+<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets), Hostinger (website hosting, where careers applications and any resume you upload are stored) and FormSubmit (delivering website chat requests by email) to run the business.</p>
 <p><strong>Voice artists.</strong> We never publish, share or clone an artist's voice without their written consent.</p>
 <p><strong>Your rights.</strong> You can ask us to show, correct or delete your data at any time, under India's DPDP Act 2023, the UK GDPR or the EU GDPR. We reply within 30 days.</p>
 <p><strong>Cookies.</strong> The site works without cookies. Analytics cookies are set only if you choose “Allow”.</p>

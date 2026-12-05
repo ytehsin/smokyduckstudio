@@ -30,20 +30,65 @@
 <ul class="roles"><li>Voice artists</li><li>Dubbing artists</li><li>Translators and linguists</li><li>Subtitlers</li><li>Sound engineers</li></ul>
 <p class="muted" style="font-size:17px;font-weight:300;max-width:380px">Freelance, project by project, in Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Malayalam, Odia, Punjabi, Assamese and every other Indian language. Share a link to your demo or samples, and we'll get in touch when a project fits your voice or languages.</p>
 <p class="muted" style="font-size:15px;max-width:380px">We never publish, share or clone your voice without your written consent.</p></div>
-<form class="form rv" data-sd-form data-mailto="hello@smokyduckstudio.com" novalidate>
+<form class="form sf" data-steps data-endpoint="api/submit.php" data-fallback="hello@smokyduckstudio.com" enctype="multipart/form-data" novalidate>
 <input type="hidden" name="formType" value="Career application"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
-<div class="f2"><div><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="name" required></div>
-<div><label for="k-email">Email *</label><input id="k-email" name="email" type="email" autocomplete="email" required></div></div>
-<div class="f2"><div><label for="k-phone">Phone / WhatsApp</label><input id="k-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div><label for="k-city">City</label><input id="k-city" name="city" autocomplete="address-level2"></div></div>
-<div class="f2"><div><label for="k-role">I'm applying as *</label><select id="k-role" name="role" required><option>Voice artist (voice-over)</option><option>Dubbing artist</option><option>Translator / linguist</option><option>Subtitler</option><option>Sound engineer / mixer</option><option>Something else</option></select></div>
-<div><label for="k-exp">Years of experience</label><input id="k-exp" name="experience" inputmode="numeric" placeholder="e.g. 3"></div></div>
-<div><label for="k-lang">Languages *</label><input id="k-lang" name="languages" required placeholder="e.g. Hindi (native), English, Bhojpuri"></div>
-<div><label for="k-demo">Link to your demo or samples *</label><input id="k-demo" name="demoLink" type="url" required placeholder="Google Drive, SoundCloud, YouTube or website link"></div>
-<div><label for="k-msg">Anything else?</label><textarea id="k-msg" name="message" placeholder="Voice range and style, home studio setup, software, past projects…"></textarea></div>
-<label class="check"><input type="checkbox" name="consent" value="yes" required><span>I agree SmokyDuck Studio may keep these details to consider me for projects (<a href="legal.html">privacy</a>).</span></label>
-<div class="status" role="status" aria-live="polite"></div>
-<div><button class="btn" type="submit">Send application</button></div>
+<div class="sf-top"><p class="label">( Apply )</p><span class="sf-count" aria-live="polite"></span></div>
+<div class="sf-bar" aria-hidden="true"><i></i></div>
+
+<fieldset class="step" data-auto><legend>Want to join the flock?</legend>
+<p class="hint">Freelance, project by project. It takes about two minutes.</p>
+<div class="sf-opts" data-need="joinAs"><label class="sf-opt"><input type="radio" name="joinAs" value="Yes, I want to join"><span class="n">01</span><span class="t">Yes, I want to join</span><span class="s">As a freelancer</span></label><label class="sf-opt"><input type="radio" name="joinAs" value="We&#x27;re a studio or team"><span class="n">02</span><span class="t">We&#x27;re a studio or team</span><span class="s">Agencies, dubbing houses</span></label>
+<a class="sf-opt link" href="mailto:hello@smokyduckstudio.com"><span class="n">03</span><span class="t">I just have a question</span><span class="s">Email us →</span></a></div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>What can you do?</legend>
+<p class="hint">Choose as many as you like.</p>
+<div class="sf-opts" data-need="skills[]" data-msg="Pick at least one."><label class="sf-opt"><input type="checkbox" name="skills[]" value="Translation"><span class="n">01</span><span class="t">Translation</span><span class="s">Scripts, subtitles, documents</span></label><label class="sf-opt"><input type="checkbox" name="skills[]" value="Subtitling"><span class="n">02</span><span class="t">Subtitling</span><span class="s">Timing, SDH, captions</span></label><label class="sf-opt"><input type="checkbox" name="skills[]" value="Voice-over"><span class="n">03</span><span class="t">Voice-over</span><span class="s">Ads, e-learning, narration</span></label><label class="sf-opt"><input type="checkbox" name="skills[]" value="Dubbing"><span class="n">04</span><span class="t">Dubbing</span><span class="s">Films, series, animation, YouTube</span></label><label class="sf-opt"><input type="checkbox" name="skills[]" value="Sound &amp; mixing"><span class="n">05</span><span class="t">Sound &amp; mixing</span><span class="s">Recording, editing, mix</span></label></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Which languages?</legend>
+<p class="hint">Tap every language you work in. Put your first language first in the box below if you like.</p>
+<div class="sf-words" data-need="languages[]" data-msg="Pick at least one language, or type it below."><label class="sf-word"><input type="checkbox" name="languages[]" value="Hindi"><span>Hindi</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="English"><span>English</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Bengali"><span>Bengali</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Marathi"><span>Marathi</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Telugu"><span>Telugu</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Tamil"><span>Tamil</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Gujarati"><span>Gujarati</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Urdu"><span>Urdu</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Kannada"><span>Kannada</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Malayalam"><span>Malayalam</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Odia"><span>Odia</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Punjabi"><span>Punjabi</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Assamese"><span>Assamese</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Bhojpuri"><span>Bhojpuri</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Maithili"><span>Maithili</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Konkani"><span>Konkani</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Sindhi"><span>Sindhi</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Nepali"><span>Nepali</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Kashmiri"><span>Kashmiri</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Manipuri"><span>Manipuri</span></label><label class="sf-word"><input type="checkbox" name="languages[]" value="Sanskrit"><span>Sanskrit</span></label></div>
+<div class="fields"><div><label for="k-lang2">Another language, or a note</label><input id="k-lang2" name="languages[]" placeholder="e.g. Tulu, Haryanvi · native Bengali"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-auto data-if="skills[]:Voice-over|Dubbing"><legend>Where do you record?</legend>
+<p class="hint">For voice-over and dubbing.</p>
+<div class="sf-opts" data-need="studio"><label class="sf-opt"><input type="radio" name="studio" value="My own home studio"><span class="n">01</span><span class="t">My own home studio</span><span class="s">Treated room, good mic</span></label><label class="sf-opt"><input type="radio" name="studio" value="At a studio near me"><span class="n">02</span><span class="t">At a studio near me</span></label><label class="sf-opt"><input type="radio" name="studio" value="Not set up yet"><span class="n">03</span><span class="t">Not set up yet</span><span class="s">We can help</span></label></div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-auto><legend>How long have you been doing this?</legend>
+<div class="sf-opts" data-need="experience"><label class="sf-opt"><input type="radio" name="experience" value="Just starting"><span class="n">01</span><span class="t">Just starting</span><span class="s">Under a year</span></label><label class="sf-opt"><input type="radio" name="experience" value="1 to 3 years"><span class="n">02</span><span class="t">1 to 3 years</span></label><label class="sf-opt"><input type="radio" name="experience" value="3 to 7 years"><span class="n">03</span><span class="t">3 to 7 years</span></label><label class="sf-opt"><input type="radio" name="experience" value="7+ years"><span class="n">04</span><span class="t">7+ years</span></label></div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>When can you take work?</legend>
+<div class="sf-opts" data-need="availability" data-msg="Pick how much time you have."><label class="sf-opt"><input type="radio" name="availability" value="Full time"><span class="n">01</span><span class="t">Full time</span><span class="s">Most weekdays</span></label><label class="sf-opt"><input type="radio" name="availability" value="Part time"><span class="n">02</span><span class="t">Part time</span><span class="s">A few hours a day</span></label><label class="sf-opt"><input type="radio" name="availability" value="Evenings and weekends"><span class="n">03</span><span class="t">Evenings and weekends</span></label></div>
+<div class="fields"><div><label for="k-from">Available from</label><input id="k-from" name="availableFrom" type="date"></div>
+<div><label for="k-away">Dates you're away (optional)</label><input id="k-away" name="unavailable" placeholder="e.g. 20–28 Dec"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-either="demoLink,resume" data-either-msg="Add a link to your samples, or upload your resume."><legend>Show us your work.</legend>
+<p class="hint">A link to your demo or samples, your resume, or both.</p>
+<div class="fields"><div><label for="k-demo">Link to your demo or samples</label><input id="k-demo" name="demoLink" type="url" placeholder="Google Drive, SoundCloud, YouTube or website" data-msg="Please paste a full link, starting with https://"></div>
+<div><label for="k-cv">Resume (PDF or Word, up to 5 MB)</label><input id="k-cv" class="file" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf"></div>
+<div><label for="k-msg">Anything else?</label><textarea id="k-msg" name="message" placeholder="Voice range and style, software, past projects, rates…"></textarea></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Last thing: who are you?</legend>
+<div class="fields">
+<div data-if="joinAs:We're a studio or team"><label for="k-co">Studio or company name</label><input id="k-co" name="company" autocomplete="organization"></div>
+<div><label for="k-name">Your name *</label><input id="k-name" name="name" autocomplete="name" required data-msg="Please tell us your name."></div>
+<div class="f2"><div><label for="k-email">Email *</label><input id="k-email" name="email" type="email" autocomplete="email" required data-msg="Please add an email we can reply to."></div>
+<div><label for="k-phone">Phone / WhatsApp</label><input id="k-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+<div><label for="k-city">City</label><input id="k-city" name="city" autocomplete="address-level2"></div>
+<label class="check"><input type="checkbox" name="consent" value="yes" required data-msg="Please tick the box so we can keep your details."><span>I agree SmokyDuck Studio may keep these details to consider me for projects (<a href="legal.html">privacy</a>).</span></label></div>
+<div class="sf-act"><button class="btn" type="submit" data-label="Send application">Send application</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step end" data-end><legend>Thank you<span data-who></span>. <em>You're in the flock.</em></legend>
+<p>Your application is with us. We'll get in touch when a project fits your <span class="d">voice</span> or languages.</p>
+<p><a class="u" href="work.html">Hear our work →</a></p></fieldset>
+
+<div class="sf-foot"><button class="sf-back" type="button" hidden>← Back</button><span></span></div>
 </form></div></section>
 </main>
 <footer id="contact"><div class="wrap">
@@ -57,6 +102,6 @@
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
 <script src="assets/js/config.js?v=15"></script>
 <script src="assets/js/site.js?v=15" defer></script><script src="assets/js/chat.js?v=15" defer></script>
-<script src="assets/js/data.js?v=15" defer></script>
+<script src="assets/js/data.js?v=15" defer></script><script src="assets/js/steps.js?v=15" defer></script>
 </body>
 </html>
