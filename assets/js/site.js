@@ -13,6 +13,13 @@
     document.body.classList.toggle("lock", o);
   });
 
+  /* solid header once the page scrolls, so text never runs under the logo and links */
+  var nav = document.querySelector(".nav");
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 40); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
   /* reveal on scroll */
   var els = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window) {

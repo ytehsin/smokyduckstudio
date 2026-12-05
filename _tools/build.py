@@ -36,7 +36,7 @@ def head(title, desc, path, extra=None, robots="index,follow"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=12">
+<link rel="stylesheet" href="assets/css/site.css?v=13">
 {ldh}
 </head>
 <body>
@@ -64,7 +64,7 @@ FOOT = """</main>
 <div class="consent" id="consent" role="dialog" aria-label="Cookies"><p style="margin:0">May we use Google Analytics to see which pages are useful? It sets cookies only if you allow it.</p>
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
 <script src="assets/js/config.js?v=12"></script>
-<script src="assets/js/site.js?v=12" defer></script><script src="assets/js/chat.js?v=12" defer></script>
+<script src="assets/js/site.js?v=13" defer></script><script src="assets/js/chat.js?v=12" defer></script>
 <script src="assets/js/data.js?v=12" defer></script>
 </body>
 </html>
