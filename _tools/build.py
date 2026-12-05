@@ -36,7 +36,7 @@ def head(title, desc, path, extra=None, robots="index,follow"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=12">
+<link rel="stylesheet" href="assets/css/site.css?v=14">
 {ldh}
 </head>
 <body>
@@ -63,9 +63,9 @@ FOOT = """</main>
 </div></footer>
 <div class="consent" id="consent" role="dialog" aria-label="Cookies"><p style="margin:0">May we use Google Analytics to see which pages are useful? It sets cookies only if you allow it.</p>
 <button class="btn" data-consent="yes" type="button">Allow</button><button class="btn" data-consent="no" type="button">No thanks</button></div>
-<script src="assets/js/config.js?v=12"></script>
-<script src="assets/js/site.js?v=12" defer></script><script src="assets/js/chat.js?v=12" defer></script>
-<script src="assets/js/data.js?v=12" defer></script>
+<script src="assets/js/config.js?v=14"></script>
+<script src="assets/js/site.js?v=14" defer></script><script src="assets/js/chat.js?v=14" defer></script>
+<script src="assets/js/data.js?v=14" defer></script>
 </body>
 </html>
 """
@@ -133,6 +133,7 @@ PAGES["index.html"] = lambda: head("Indian Language Dubbing & Voice-Over Studio 
 <header class="hero"><div class="glow" aria-hidden="true"></div>
 <h1 class="rv"><span class="wm">smoky<span class="d">D</span>uck.</span><span class="tagline h1tag">Indian-Language Dubbing &amp; Localisation Studio</span></h1>
 <p class="tagline2 rv"><span>Global Voices.</span> <span>Human Craft.</span> <span>AI Speed.</span></p>
+<button class="hero-cta rv" type="button" data-chat="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.2" cy="8" r="4.6" fill="#facc15"/><path d="M15.7 6.1h3.6a3.6 3.6 0 0 1-3.6 3.6z" fill="#f97316"/><path d="M3.2 12.8h11.6a3.6 3.6 0 0 1 0 7.2H6.8a3.6 3.6 0 0 1-3.6-3.6z" fill="#facc15"/></svg><span>Book a demo using our chatbot — <em>Quack!</em></span></button>
 <p class="scroll" aria-hidden="true">Scroll to explore</p></header>
 
 <section class="sec"><div class="wrap statement">
@@ -306,7 +307,7 @@ PAGES["legal.html"] = lambda: head("Privacy & Terms | SmokyDuck Studio", "How Sm
 <p>SmokyDuck Studio (Golden Throat Voice Studios) runs smokyduckstudio.com. Questions about your data: hello@smokyduckstudio.com.</p>
 <p><strong>What we collect.</strong> What you send through our contact or careers forms, the website chat, email or WhatsApp (your name, email, company and project details, or your application), and the files you share for a project. If you allow it, Google Analytics records anonymous page visits.</p>
 <p><strong>Why.</strong> To reply to you, quote, deliver and invoice work. We don't sell your data or add you to mailing lists.</p>
-<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets), GitHub Pages (hosting), tawk.to (website chat) and FormSubmit (delivering careers applications by email) to run the business.</p>
+<p><strong>Who sees it.</strong> Our team, and the voice artists or linguists working on your project under confidentiality. We use Google (email, Drive, Sheets), GitHub Pages (hosting), Anthropic's Claude AI (answering website chat questions), Render (hosting the chat service) and FormSubmit (delivering careers applications by email) to run the business.</p>
 <p><strong>Voice artists.</strong> We never publish, share or clone an artist's voice without their written consent.</p>
 <p><strong>Your rights.</strong> You can ask us to show, correct or delete your data at any time, under India's DPDP Act 2023, the UK GDPR or the EU GDPR. We reply within 30 days.</p>
 <p><strong>Cookies.</strong> The site works without cookies. Analytics cookies are set only if you choose “Allow”.</p>
