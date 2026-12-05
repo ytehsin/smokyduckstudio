@@ -33,7 +33,8 @@ p{margin:0 0 1em}
 .light .muted{color:var(--grey-2)}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:24px var(--pad);display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:24px var(--pad);display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff;transition:padding .3s,background-color .3s}
+.nav.scrolled{mix-blend-mode:normal;background:rgba(10,10,10,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:-.05em}
 .logo .d{color:var(--yellow)}
 .links{display:none;gap:32px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
@@ -42,7 +43,8 @@ p{margin:0 0 1em}
 .links a:hover::after,.links a[aria-current]::after,.u:hover::after{width:100%}
 .links a[aria-current]{color:var(--yellow)}
 .menu-btn{background:none;border:0;color:inherit;font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:8px 0}
-@media(min-width:860px){.links{display:flex}.menu-btn{display:none}.nav{padding:40px var(--pad)}}
+@media(min-width:860px){.links{display:flex}.menu-btn{display:none}.nav{padding:40px var(--pad)}.nav.scrolled{padding:20px var(--pad)}}
+@media(max-width:859px){.nav.scrolled{padding:16px var(--pad)}}
 .mmenu{position:fixed;inset:0;z-index:39;background:var(--ink);display:none;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:8px}
 .mmenu.open{display:flex}
 .mmenu a{font-family:var(--display);font-weight:900;font-size:44px;letter-spacing:-.04em}
@@ -69,7 +71,7 @@ body.lock{overflow:hidden}
 .sec{padding:clamp(88px,12vw,180px) 0}
 .statement{display:grid;gap:40px}
 @media(min-width:860px){.statement{grid-template-columns:4fr 8fr}}
-.statement h2{font-size:clamp(30px,4.4vw,58px);font-weight:600;letter-spacing:-.03em;line-height:1.12}
+.statement h2{font-size:clamp(26px,3.6vw,48px);font-weight:400;letter-spacing:-.02em;line-height:1.2}
 .big{font-size:clamp(56px,8vw,120px);text-transform:uppercase;letter-spacing:-.045em;margin-bottom:clamp(48px,7vw,80px)}
 
 /* service rows */
