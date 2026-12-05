@@ -53,7 +53,7 @@ $slug = $known[$type] ?? 'other';
 
 $schemas = [
   'careers' => ['joinAs', 'skills', 'languages', 'studio', 'experience', 'availability', 'availableFrom', 'unavailable', 'demoLink', 'message', 'company', 'name', 'email', 'phone', 'city', 'consent'],
-  'quotes'  => ['need', 'services', 'targetLanguages', 'length', 'deadline', 'message', 'company', 'name', 'email', 'phone', 'consent'],
+  'quotes'  => ['need', 'services', 'mode', 'sourceLanguage', 'targetLanguages', 'length', 'deadline', 'link', 'message', 'company', 'name', 'email', 'phone', 'consent'],
   'other'   => ['name', 'email', 'message'],
 ];
 $d = [];
@@ -68,6 +68,10 @@ if ($slug === 'careers') {
   if ($d['skills'] === '') $errs[] = 'skills';
   if ($d['languages'] === '') $errs[] = 'languages';
   if ($d['demoLink'] !== '' && !preg_match('~^https?://~i', $d['demoLink'])) $errs[] = 'demo link';
+}
+if ($slug === 'quotes') {
+  if ($d['message'] === '') $errs[] = 'project details';
+  if ($d['link'] !== '' && !preg_match('~^https?://~i', $d['link'])) $errs[] = 'link';
 }
 if ($errs) out(422, ['ok' => false, 'error' => 'Please check: ' . implode(', ', $errs) . '.']);
 
@@ -104,7 +108,7 @@ if ($fh && flock($fh, LOCK_EX)) {
 /* email copy (saving already succeeded, so a mail failure doesn't fail the form) */
 $to = $cfg['notify'][$type] ?? $cfg['notify_default'];
 $clean = fn($s) => preg_replace('/[\r\n]+/', ' ', $s);
-$subject = '[' . ($slug === 'careers' ? 'Career' : ($slug === 'quotes' ? 'Quote' : 'Website')) . '] ' . $clean($d['name']) . ($slug === 'careers' && $d['skills'] ? ' — ' . $clean($d['skills']) : '');
+$subject = '[' . ($slug === 'careers' ? 'Career' : ($slug === 'quotes' ? 'Quote' : 'Website')) . '] ' . $clean($d['name']) . ($slug === 'careers' && $d['skills'] ? ' — ' . $clean($d['skills']) : '') . ($slug === 'quotes' ? ' — ' . $clean($d['services'] ?: $d['need']) . ($d['company'] ? ' (' . $clean($d['company']) . ')' : '') : '');
 $lines = [];
 foreach ($row as $k => $v) if ($v !== '' && $k !== 'ip') $lines[] = str_pad(ucfirst(preg_replace('/([A-Z])/', ' $1', $k)) . ':', 18) . ' ' . $v;
 if ($resume) $lines[] = "\nResume saved on the hosting as files/$resume";

@@ -29,19 +29,61 @@
 <div class="ways rv"><p class="label">( Write or call )</p>
 <a class="u" data-email href="mailto:hello@smokyduckstudio.com">hello@smokyduckstudio.com</a><br>
 <a class="u" href="https://wa.me/918866666447" target="_blank" rel="noopener">+91 88666 66447</a><br><span class="muted" style="font-size:14px">WhatsApp or call</span>
-<div class="offer"><p class="label">( Free test )</p><h3>Hear it before you pay.</h3><p class="muted">Send a clip of up to 30 seconds and we'll dub it into the language you need, free. One free test per company.</p><a class="btn" href="contact.html?services=Free+30-second+test+dub#c-msg">Ask for a free test</a></div></div>
-<form class="form rv" data-sd-form novalidate>
+<div class="offer"><p class="label">( Free test )</p><h3>Hear it before you pay.</h3><p class="muted">Send a clip of up to 30 seconds and we'll dub it into the language you need, free. One free test per company.</p><a class="btn" href="contact.html?need=Free+30-second+test+dub#quote">Ask for a free test</a></div></div>
+<form class="form sf" id="quote" data-steps data-endpoint="api/submit.php" data-crm data-fallback="hello@smokyduckstudio.com" novalidate>
 <input type="hidden" name="formType" value="Quote"><label class="hp" aria-hidden="true">Leave empty<input name="website_hp" tabindex="-1" autocomplete="off"></label>
-<div class="f2"><div><label for="c-name">Name *</label><input id="c-name" name="name" autocomplete="name" required></div>
-<div><label for="c-email">Email *</label><input id="c-email" name="email" type="email" autocomplete="email" required></div></div>
-<div class="f2"><div><label for="c-company">Company</label><input id="c-company" name="company" autocomplete="organization"></div>
-<div><label for="c-need">What do you need?</label><select id="c-need" name="services"><option>Voice-over (human)</option><option>Dubbing (human)</option><option>Translation</option><option>Subtitling</option><option>Accessibility (SDH / audio description)</option><option>Free 30-second test dub</option><option>Hybrid (AI + human review)</option><option>AI services</option><option>Something else</option></select></div></div>
-<div class="f2"><div><label for="c-lang">Languages</label><input id="c-lang" name="targetLanguages" placeholder="e.g. English → Tamil, Bengali"></div>
-<div><label for="c-voice">Voice (optional)</label><input id="c-voice" name="voice" placeholder="A voice from our roster, or the sound you want"></div></div>
-<div><label for="c-msg">Tell us about the project *</label><textarea id="c-msg" name="message" required placeholder="Length, deadline, where it will be used, a link to the script or video…"></textarea></div>
-<label class="check"><input type="checkbox" name="consent" value="yes" required><span>I agree SmokyDuck Studio may keep these details to reply to me (<a href="legal.html">privacy</a>).</span></label>
-<div class="status" role="status" aria-live="polite"></div>
-<div><button class="btn" type="submit">Send</button></div>
+<div class="sf-top"><p class="label">( Start a project )</p><span class="sf-count" aria-live="polite"></span></div>
+<div class="sf-bar" aria-hidden="true"><i></i></div>
+
+<fieldset class="step" data-auto><legend>How can we help?</legend>
+<p class="hint">A few quick questions, then a price and a plan from a person.</p>
+<div class="sf-opts" data-need="need"><label class="sf-opt"><input type="radio" name="need" value="Get a quote"><span class="n">01</span><span class="t">Get a quote</span><span class="s">Price and delivery time</span></label><label class="sf-opt"><input type="radio" name="need" value="Free 30-second test dub"><span class="n">02</span><span class="t">Free 30-second test dub</span><span class="s">Hear it before you pay</span></label>
+<a class="sf-opt link" href="https://wa.me/918866666447" target="_blank" rel="noopener"><span class="n">03</span><span class="t">Just a quick question</span><span class="s">WhatsApp us →</span></a></div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-if="need:Get a quote"><legend>What do you need?</legend>
+<p class="hint">Choose as many as you like.</p>
+<div class="sf-opts" data-need="services[]"><label class="sf-opt"><input type="checkbox" name="services[]" value="Voice-over"><span class="n">01</span><span class="t">Voice-over</span><span class="s">Ads, e-learning, narration</span></label><label class="sf-opt"><input type="checkbox" name="services[]" value="Dubbing"><span class="n">02</span><span class="t">Dubbing</span><span class="s">Films, series, animation, YouTube</span></label><label class="sf-opt"><input type="checkbox" name="services[]" value="Translation"><span class="n">03</span><span class="t">Translation</span><span class="s">Scripts, documents, apps</span></label><label class="sf-opt"><input type="checkbox" name="services[]" value="Subtitling"><span class="n">04</span><span class="t">Subtitling</span><span class="s">Subtitles and captions</span></label><label class="sf-opt"><input type="checkbox" name="services[]" value="Accessibility"><span class="n">05</span><span class="t">Accessibility</span><span class="s">SDH and audio description</span></label></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-auto data-if="need:Get a quote"><legend>Human, hybrid or AI?</legend>
+<p class="hint">Each is quoted on its own. We never use AI without telling you.</p>
+<div class="sf-opts" data-need="mode"><label class="sf-opt"><input type="radio" name="mode" value="Human"><span class="n">01</span><span class="t">Human</span><span class="s">Real voices and linguists</span></label><label class="sf-opt"><input type="radio" name="mode" value="Hybrid"><span class="n">02</span><span class="t">Hybrid</span><span class="s">AI first pass, human review</span></label><label class="sf-opt"><input type="radio" name="mode" value="AI"><span class="n">03</span><span class="t">AI</span><span class="s">Fastest, highest volume</span></label><label class="sf-opt"><input type="radio" name="mode" value="Not sure yet"><span class="n">04</span><span class="t">Not sure yet</span><span class="s">We'll suggest one</span></label></div>
+<p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Into which languages?</legend>
+<p class="hint">Tap every language you need.</p>
+<div class="fields"><div><label for="q-from">From (the original language)</label><input id="q-from" name="sourceLanguage" placeholder="e.g. English"></div></div>
+<div class="sf-words" data-need="targetLanguages[]" data-msg="Pick at least one language, or type it below."><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Hindi"><span>Hindi</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Bengali"><span>Bengali</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Marathi"><span>Marathi</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Telugu"><span>Telugu</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Tamil"><span>Tamil</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Gujarati"><span>Gujarati</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Urdu"><span>Urdu</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Kannada"><span>Kannada</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Malayalam"><span>Malayalam</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Odia"><span>Odia</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Punjabi"><span>Punjabi</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Assamese"><span>Assamese</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="English"><span>English</span></label><label class="sf-word"><input type="checkbox" name="targetLanguages[]" value="Bhojpuri"><span>Bhojpuri</span></label></div>
+<div class="fields"><div><label for="q-lang2">Another language</label><input id="q-lang2" name="targetLanguages[]" placeholder="e.g. Sindhi, Konkani, Arabic"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step" data-if="need:Get a quote"><legend>How long, and by when?</legend>
+<div class="sf-opts" data-need="length" data-msg="Pick roughly how long it is."><label class="sf-opt"><input type="radio" name="length" value="Under 5 minutes"><span class="n">01</span><span class="t">Under 5 minutes</span></label><label class="sf-opt"><input type="radio" name="length" value="5 to 30 minutes"><span class="n">02</span><span class="t">5 to 30 minutes</span></label><label class="sf-opt"><input type="radio" name="length" value="30 minutes to 2 hours"><span class="n">03</span><span class="t">30 minutes to 2 hours</span></label><label class="sf-opt"><input type="radio" name="length" value="Longer, or a series"><span class="n">04</span><span class="t">Longer, or a series</span></label><label class="sf-opt"><input type="radio" name="length" value="It&#x27;s text, not video"><span class="n">05</span><span class="t">It&#x27;s text, not video</span><span class="s">We price per word</span></label></div>
+<div class="fields"><div><label for="q-date">Deadline (optional)</label><input id="q-date" name="deadline" type="date"></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Tell us about it.</legend>
+<p class="hint" data-if="need:Get a quote">Where it will be used, the voice you want, anything we should know.</p>
+<p class="hint" data-if="need:Free 30-second test dub">Share a link to a clip of up to 30 seconds. One free test per company.</p>
+<div class="fields"><div><label for="q-link">Link to the script or video</label><input id="q-link" name="link" type="url" placeholder="Google Drive, YouTube, Dropbox or WeTransfer" data-msg="Please paste a full link, starting with https://"></div>
+<div><label for="q-msg">About the project *</label><textarea id="q-msg" name="message" required data-msg="Please tell us a little about the project." placeholder="e.g. a 60-second ad for TV and YouTube, warm female voice, needed in Tamil and Bengali"></textarea></div></div>
+<div class="sf-act"><button class="btn sf-next" type="button">Next →</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step"><legend>Last thing: who are you?</legend>
+<div class="fields">
+<div><label for="q-name">Your name *</label><input id="q-name" name="name" autocomplete="name" required data-msg="Please tell us your name."></div>
+<div class="f2"><div><label for="q-email">Email *</label><input id="q-email" name="email" type="email" autocomplete="email" required data-msg="Please add an email we can reply to."></div>
+<div><label for="q-phone">Phone / WhatsApp</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+<div><label for="q-co">Company</label><input id="q-co" name="company" autocomplete="organization"></div>
+<label class="check"><input type="checkbox" name="consent" value="yes" required data-msg="Please tick the box so we can reply."><span>I agree SmokyDuck Studio may keep these details to reply to me (<a href="legal.html">privacy</a>).</span></label></div>
+<div class="sf-act"><button class="btn" type="submit" data-label="Send">Send</button></div><p class="sf-err" role="alert"></p></fieldset>
+
+<fieldset class="step end" data-end><legend>Thank you<span data-who></span>. <em>It's with us.</em></legend>
+<p>A person will reply with a price and a plan, usually the same day.</p>
+<p><a class="u" href="work.html">Meanwhile, see our work →</a></p></fieldset>
+
+<div class="sf-foot"><button class="sf-back" type="button" hidden>← Back</button><span></span></div>
 </form></div></section>
 </main>
 <footer id="contact"><div class="wrap">

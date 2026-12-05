@@ -19,7 +19,8 @@
       var p = c.split(":"), want = p[1].split("|"), have = vals(p[0]);
       return have.some(function (v) { return want.indexOf(v) > -1; });
     }
-    function live() { return steps.filter(function (s) { return applies(s) && !s.hasAttribute("data-end"); }); }
+    function maybe(el) { var c = el.getAttribute("data-if"); return !c || !vals(c.split(":")[0]).length || applies(el); }
+    function live() { return steps.filter(function (s) { return maybe(s) && !s.hasAttribute("data-end"); }); }
     function show(i, dir) {
       var s = steps[i];
       steps.forEach(function (x) { x.classList.remove("on", "back"); x.hidden = true; });
@@ -85,7 +86,18 @@
       f.querySelectorAll("[data-if]:not(.step)").forEach(function (el) { if (!applies(el)) el.querySelectorAll("[name]").forEach(function (i) { fd.delete(i.name); }); });
       fd.append("page", location.pathname);
       var b = s.querySelector("[type=submit]"); b.disabled = true; b.textContent = "Sending…";
+      var crm = function () {
+        /* copy to the Google Sheet CRM (Apps Script), same field names as before */
+        var C = window.SD_CONFIG || {};
+        if (!f.hasAttribute("data-crm") || !C.formEndpoint || f.hasAttribute("data-demo")) return;
+        var o = {}; fd.forEach(function (v, k) { if (typeof v !== "string" || !v) return; k = k.replace("[]", ""); o[k] = o[k] ? o[k] + ", " + v : v; });
+        if (o.need && o.need.indexOf("test") > -1) o.services = (o.services ? o.services + ", " : "") + o.need;
+        if (o.mode) o.services = (o.services || "") + " (" + o.mode + ")";
+        o.submittedAt = new Date().toISOString();
+        fetch(C.formEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o) }).catch(function () {});
+      };
       var done = function () {
+        crm();
         var nm = (f.elements.name && f.elements.name.value.split(" ")[0]) || "";
         var who = f.querySelector("[data-who]"); if (who) who.textContent = nm ? ", " + nm : "";
         if (window.gtag) gtag("event", "generate_lead", { form_type: f.elements.formType ? f.elements.formType.value : "form" });
@@ -101,5 +113,13 @@
 
     f.classList.add("sf-ready");
     show(0, 0);
+    /* links like contact.html?need=Free+30-second+test+dub pre-pick an answer and skip ahead */
+    var qs = new URLSearchParams(location.search), jumped = false;
+    qs.forEach(function (v, k) {
+      [].slice.call(f.querySelectorAll('[name="' + k + '"],[name="' + k + '[]"]')).forEach(function (i) {
+        if ((i.type === "radio" || i.type === "checkbox") && i.value === v) { i.checked = true; if (steps[0].contains(i)) jumped = true; }
+      });
+    });
+    if (jumped) next();
   });
 })();
